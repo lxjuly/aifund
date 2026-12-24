@@ -25,7 +25,7 @@ Each task should be treated as a deliverable. Agents should pick from the highes
 
 ### TA-002: Capture first real output into replay fixtures
 
-- Status: `Ready`
+- Status: `Done`
 - Depends on: `TA-001`
 - Goal: append a real `final_trade_decision` to `tests/harness_fixtures/replay_cases.json`
 - Done when:

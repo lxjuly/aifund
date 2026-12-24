@@ -15,20 +15,46 @@ _RATING_TO_ACTION = {
 }
 
 
+_RATING_WORD = r"(Buy|Overweight|Hold|Underweight|Sell)\b"
+# Reject option lists such as "Buy / Hold" or "Buy or Sell": they state no single rating.
+_NOT_A_LIST = (
+    r"(?![\s*_]*(?:/|,|\bor\b|->|\u2192)[\s*_]*(?:Buy|Overweight|Hold|Underweight|Sell)\b)"
+)
+
+
 class SignalParser:
-    """Deterministically maps TradingAgents prose into a trade intent."""
+    """Deterministically maps TradingAgents prose into a trade intent.
 
+    Only explicitly stated ratings are accepted. Prose that merely mentions a
+    rating word, or states conflicting ratings, raises ValueError so that no
+    order is derived from a guess.
+    """
+
+    # Ordered by precedence; the first pattern with any match decides.
     _rating_patterns = [
-        re.compile(r"\*\*Rating\*\*:\s*(Buy|Overweight|Hold|Underweight|Sell)\b", re.IGNORECASE),
-        re.compile(r"Rating:\s*(Buy|Overweight|Hold|Underweight|Sell)\b", re.IGNORECASE),
-        re.compile(r"FINAL TRANSACTION PROPOSAL:\s*\*\*(BUY|HOLD|SELL)\*\*", re.IGNORECASE),
-        re.compile(r"\b(BUY|OVERWEIGHT|HOLD|UNDERWEIGHT|SELL)\b", re.IGNORECASE),
+        # A line that starts with "Rating", in any markdown dressing:
+        # "**Rating**: Buy", "## 1. Rating: **Buy**", "### Rating\n**Buy**".
+        re.compile(
+            r"^[\W\d_]*(?:(?:final|overall|portfolio|investment|recommended)\s+)?"
+            r"rating[\s*_:#|\-\u2013\u2014]*" + _RATING_WORD + _NOT_A_LIST,
+            re.IGNORECASE | re.MULTILINE,
+        ),
+        re.compile(
+            r"\brating[*_]*\s*:[\s*_]*" + _RATING_WORD + _NOT_A_LIST,
+            re.IGNORECASE,
+        ),
+        re.compile(
+            r"FINAL TRANSACTION PROPOSAL[*_]*:[\s*_]*" + _RATING_WORD + _NOT_A_LIST,
+            re.IGNORECASE,
+        ),
+        # The whole decision is a single rating word.
+        re.compile(r"\A[\s*_]*" + _RATING_WORD + r"[\s*_.]*\Z", re.IGNORECASE),
     ]
 
-    _confidence_patterns = [
-        re.compile(r"\bconfidence\b[^0-9]{0,20}([01](?:\.\d+)?)", re.IGNORECASE),
-        re.compile(r"\bconfidence\b[^0-9]{0,20}([1-9]\d?)\s*%", re.IGNORECASE),
-    ]
+    _confidence_pattern = re.compile(
+        r"\bconfidence\b[^0-9]{0,20}?(\d+(?:\.\d+)?|\.\d+)\s*(%|/\s*100?\b)?",
+        re.IGNORECASE,
+    )
 
     def parse(
         self,
@@ -58,20 +84,26 @@ class SignalParser:
 
     def _extract_rating(self, text: str) -> str:
         for pattern in self._rating_patterns:
-            match = pattern.search(text)
-            if match:
-                return match.group(1).upper()
+            ratings = {match.group(1).upper() for match in pattern.finditer(text)}
+            if len(ratings) > 1:
+                raise ValueError(
+                    f"Conflicting ratings in the final trade decision: {', '.join(sorted(ratings))}."
+                )
+            if ratings:
+                return ratings.pop()
         raise ValueError("Could not extract a supported rating from the final trade decision.")
 
     def _extract_confidence(self, text: str) -> Optional[float]:
-        for idx, pattern in enumerate(self._confidence_patterns):
-            match = pattern.search(text)
-            if not match:
-                continue
+        for match in self._confidence_pattern.finditer(text):
             value = float(match.group(1))
-            if idx == 1:
+            unit = match.group(2)
+            if unit == "%":
                 value /= 100.0
-            return max(0.0, min(1.0, value))
+            elif unit:
+                value /= float(unit.lstrip("/ \t\n"))
+            # A bare number above 1 has no known scale, so it is not a confidence.
+            if value <= 1.0:
+                return value
         return None
 
     def _extract_thesis_excerpt(self, text: str) -> str:

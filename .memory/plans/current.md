@@ -12,18 +12,16 @@ This plan is a projection over AIfund project memory. It ports
 
 ## Active
 
-### Capture the NVDA run into replay fixtures
+### Size sells from the held position
 
-- id: capture-nvda-replay
+- id: fix-sell-sizing
 - status: proposed
-- why: The NVDA run produced a real full-states log; backlog TA-002 wants a real
-  replay fixture, and this unblocks it.
-- next action: Run
-  `uv run python scripts/capture_replay_case.py --source-log ~/.tradingagents/logs/NVDA/TradingAgentsStrategy_logs/full_states_log_2026-06-17.json`
-  then re-run the harness suite.
+- why: `RiskPolicy` caps sells by cash and buying power. With no cash an approved
+  sell places no order; with ample cash it can exceed the position held.
+- next action: Cap sell notional by the position's market value, not cash, and add
+  risk-policy harness cases.
 - related memory:
-  - episode: run-nvda-research-pass
-  - goal: reliable-low-cost-paper-trading
+  - goal: portfolio-sell-review
 
 ### Deep-research the sell candidates (sell-side funnel)
 
@@ -77,18 +75,6 @@ This plan is a projection over AIfund project memory. It ports
 
 ## Proposed
 
-### Capture first real run into replay fixtures
-
-- id: capture-first-replay-fixture
-- status: blocked
-- why: Replay fixtures are the safety layer for autonomous work (backlog TA-002).
-- next action: Locate the real TradingAgents log from a successful run and run
-  `capture_replay_case.py`. Blocked: needs the Thunder + Ollama runtime and `uv`,
-  neither available on the current machine.
-- related memory:
-  - goal: reliable-low-cost-paper-trading
-  - decision: thunder-ollama-serving
-
 ### Design the Moomoo OpenAPI broker adapter
 
 - id: design-moomoo-adapter
@@ -114,6 +100,16 @@ This plan is a projection over AIfund project memory. It ports
   - decision: cloudflare-pages-public-site
 
 ## Done
+
+### Capture the NVDA run into replay fixtures
+
+- id: capture-nvda-replay
+- status: done
+- why: Real outputs in the replay corpus are the safety layer for autonomous work
+  (backlog TA-002). Also closes `capture-first-replay-fixture`.
+- related memory:
+  - episode: capture-nvda-replay-and-harden-parser
+  - decision: signal-parser-fails-closed
 
 ### Add position context to the sell-rating
 

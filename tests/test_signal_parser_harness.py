@@ -32,6 +32,18 @@ class SignalParserHarnessTests(unittest.TestCase):
                 raw_decision="Executive Summary: interesting setup but no explicit rating is provided.",
             )
 
+    def test_signal_parser_refuses_to_guess(self):
+        for raw_decision in (
+            "Buy or sell? The evidence is unclear.",
+            "Do not buy more here.",
+            "**Rating**: Buy / Overweight / Hold / Underweight / Sell",
+            "**Rating**: Buy or Hold",
+            "**Rating**: Buy\n\nOn reflection:\n\n**Rating**: Sell",
+        ):
+            with self.subTest(raw_decision=raw_decision):
+                with self.assertRaises(ValueError):
+                    self.parser.parse(symbol="NVDA", raw_decision=raw_decision)
+
 
 if __name__ == "__main__":
     unittest.main()

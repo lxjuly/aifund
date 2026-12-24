@@ -3,7 +3,7 @@ id: aifund-current-checkpoint
 type: checkpoint
 status: handed-off
 actor: Claude
-updated: 2026-06-20
+updated: 2026-12-23
 ---
 
 # Current Checkpoint
@@ -19,14 +19,14 @@ stocks to find sells.
 - Added the sell-side rating: `rate_holdings` combines relative weakness with
   absolute concerns (negative momentum, below 200-day average, weak ROE) into
   sell / trim / hold verdicts, with a runnable `scripts/rate_holdings.py`.
-- Suite green at 28 tests. Live run: DIS sell; PFE and INTC trim; rest hold.
+- Suite green at 36 tests. Live run: DIS sell; PFE and INTC trim; rest hold.
+- Captured the NVDA run as a replay fixture; signal parser now fails closed.
 
 ## Next Action
 
 Pick a thread:
-- capture the NVDA run into replay fixtures (TA-002), now unblocked;
-- deep-research the sell candidates (sell-side funnel, needs model backend);
-- add position weight and cost basis to the sell-rating.
+- size sells from the held position, not cash (`fix-sell-sizing`);
+- deep-research the sell candidates (sell-side funnel, needs model backend).
 
 Run the sell-rating any time (no key):
 `uv run python scripts/rate_holdings.py --portfolio NVDA,AAPL,INTC,PFE,DIS`
