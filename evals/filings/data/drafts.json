@@ -1,0 +1,2653 @@
+{
+ "CSCO-0000858877-26-000106": {
+  "values": {
+   "period_end": "2026-07-25",
+   "revenue_usd_m": 17252,
+   "eps_gaap": 0.97,
+   "eps_adjusted": 1.22,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Cisco expects to achieve the following results for the first quarter of fiscal 2027",
+    "Cisco estimates that GAAP EPS will be $4.00 to $4.06 for fiscal 2027."
+   ],
+   "eps_adjusted": [
+    "non-GAAP net income of $4.9 billion or $1.22 per share"
+   ],
+   "period_end": [
+    "fourth quarter and fiscal year results for the period ended July 25, 2026"
+   ],
+   "revenue_usd_m": [
+    "Total revenue | 17,252 | 14,673"
+   ],
+   "eps_gaap": [
+    "$3.9 billion or $0.97 per share"
+   ]
+  },
+  "why": "It gives ranges for next quarter and next year, with no earlier figures.",
+  "close": {},
+  "blind": false
+ },
+ "TXN-0000097476-26-000165": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 6055.0,
+   "eps_gaap": 2.62,
+   "eps_adjusted": null,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "TI's fourth quarter outlook is for revenue in the range of $5.80 billion to $6.30 billion and earnings per share between $2.45 and $2.79."
+   ],
+   "eps_adjusted": []
+  },
+  "why": "It gives next-quarter ranges, with no earlier figures.",
+  "close": {},
+  "blind": false
+ },
+ "NVDA-0001045810-26-000073": {
+  "values": {
+   "period_end": "2026-07-26",
+   "revenue_usd_m": 96221.0,
+   "eps_gaap": 2.46,
+   "eps_adjusted": 2.22,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Revenue is expected to be $108.0 billion, plus or minus 2%.",
+    "For the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%"
+   ],
+   "eps_adjusted": [
+    "GAAP and non-GAAP earnings per diluted share were $2.46 and $2.22, respectively."
+   ]
+  },
+  "why": "It gives a next-quarter outlook, with no earlier figures.",
+  "close": {},
+  "blind": true
+ },
+ "META-0001628280-26-066700": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 64601.0,
+   "eps_gaap": 3.83,
+   "eps_adjusted": null,
+   "guidance_direction": "lowered"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "We are raising our expense outlook to incorporate the $9.9 billion charge related to legal proceedings recognized in the third quarter.",
+    "Excluding the third quarter legal charge, we continue to expect 2026 operating income to be above 2025 operating income.",
+    "we now expect Reality Labs losses to decline compared to 2025 to a range of $18-19 billion",
+    "in the range of $135-145 billion, narrowed from our prior outlook of $130-145 billion"
+   ],
+   "eps_adjusted": []
+  },
+  "why": "Expected costs went up, which counts as down. Nothing is clearly said to have gone up in profit terms.",
+  "close": {
+   "guidance_direction": "the smaller expected Reality Labs losses could be read as an improvement, which would make it \"mixed\"."
+  },
+  "blind": false
+ },
+ "DUK-0001326160-26-000048": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 9104,
+   "eps_gaap": 1.99,
+   "eps_adjusted": 1.99,
+   "guidance_direction": "maintained"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "The company is narrowing its 2026 adjusted EPS guidance range to $6.70 to $6.80 and reaffirming its long-term adjusted EPS growth rate of 5% to 7% through 2030",
+    "strong year-to-date performance positions company to deliver results near the top end"
+   ],
+   "eps_adjusted": [
+    "This is compared to reported and adjusted EPS of $1.81 for the third quarter of 2025.",
+    "Third-quarter 2026 reported and adjusted EPS of $1.99"
+   ],
+   "period_end": [
+    "Three Months Ended September 30, 2026"
+   ],
+   "revenue_usd_m": [
+    "Total operating revenues | 9,104 | 8,542"
+   ],
+   "eps_gaap": [
+    "Basic and Diluted | $1.99 | $1.81 | $5.34 | $4.81"
+   ]
+  },
+  "why": "The range was narrowed and the long-term growth rate reaffirmed. The earlier range is not given.",
+  "close": {
+   "guidance_direction": "\"near the top end\" sounds positive, but the release does not say the range moved up."
+  },
+  "blind": false
+ },
+ "MSFT-0001193125-26-436122": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 92279.0,
+   "eps_gaap": 4.92,
+   "eps_adjusted": 4.89,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Business Outlook Microsoft will provide forward-looking guidance in connection with this quarterly earnings announcement on its earnings conference call and webcast."
+   ],
+   "eps_adjusted": [
+    "was $4.89 and increased 18% (up 19% in constant currency) on a non-GAAP basis"
+   ]
+  },
+  "why": "Guidance is left for the conference call.",
+  "close": {},
+  "blind": false
+ },
+ "CVS-0000064803-26-000107": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 108399.0,
+   "eps_gaap": 1.68,
+   "eps_adjusted": 2.09,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "GAAP diluted EPS guidance to at least $6.98 from a range of $6.84 to $7.04",
+    "Adjusted EPS guidance to at least $8.20 from a range of $7.90 to $8.10",
+    "Cash flow from operations guidance to at least $15.5 billion from at least $11.5 billion"
+   ],
+   "eps_adjusted": [
+    "Third quarter GAAP diluted EPS of $1.68 and Adjusted EPS of $2.09"
+   ]
+  },
+  "why": "Adjusted EPS and cash flow guidance both went up, and the release says it is raising guidance.",
+  "close": {},
+  "blind": true
+ },
+ "F-0000037996-26-000155": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 48296.0,
+   "eps_gaap": -0.33,
+   "eps_adjusted": 0.42,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Adjusted EBIT of $10.0 billion to $11.0 billion (from $8.5 billion to $10.5 billion)",
+    "Adjusted free cash flow of $6.0 billion to $7.0 billion (from $5.0 billion to $6.0 billion)",
+    "Capital expenditures of $9.5 billion to $10.5 billion, unchanged from prior guidance"
+   ],
+   "eps_adjusted": [
+    "Adjusted EPS (Diluted) $ 0.37 $ 0.42 $ 0.05 $ 0.51 $ 1.08 $ 0.57"
+   ]
+  },
+  "why": "Profit and cash flow guidance both went up; capital spending is unchanged.",
+  "close": {
+   "revenue_usd_m": "this layout could not be checked automatically, so please compare it with the release."
+  },
+  "blind": false
+ },
+ "ADBE-0000796343-26-000147": {
+  "values": {
+   "period_end": "2026-08-28",
+   "revenue_usd_m": 6760.0,
+   "eps_gaap": 4.62,
+   "eps_adjusted": 6.13,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "we're raising full year revenue and EPS targets"
+   ],
+   "eps_adjusted": [
+    "Diluted earnings per share was $4.62 on a GAAP basis and $6.13 on a non-GAAP basis."
+   ]
+  },
+  "why": "It says it is raising its full-year targets.",
+  "close": {},
+  "blind": false
+ },
+ "NEE-0000753308-26-000058": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 7534.0,
+   "eps_gaap": 1.5,
+   "eps_adjusted": 1.15,
+   "guidance_direction": "maintained"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "NextEra Energy's long-term financial expectations remain unchanged.",
+    "NextEra Energy continues to expect 2026 adjusted earnings per share to be in the range of $3.92 to $4.02 and is targeting the high end of that range."
+   ],
+   "eps_adjusted": [
+    "NextEra Energy's 2026 second-quarter earnings were $2.407 billion, or $1.15 per share"
+   ]
+  },
+  "why": "It says its expectations are unchanged.",
+  "close": {
+   "revenue_usd_m": "this layout could not be checked automatically, so please compare it with the release."
+  },
+  "blind": false
+ },
+ "UNH-0000731766-26-000255": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 112694.0,
+   "eps_gaap": 4.56,
+   "eps_adjusted": 4.69,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "today reported third quarter 2026 results and raised guidance for full year 2026",
+    "The company now expects full year 2026 adjusted net earnings of at least $20.50 per share"
+   ],
+   "eps_adjusted": [
+    "Third quarter 2026 adjusted net earnings were $4.69 per share."
+   ]
+  },
+  "why": "It says it raised full-year guidance.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "GM-0001467858-26-000056": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 50015.0,
+   "eps_gaap": 3.73,
+   "eps_adjusted": 3.7,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "EBIT-adjusted | $14.5 billion - $15.5 billion | $14.0 billion - $16.0 billion",
+    "$11.5 billion - $12.5 billion | $9.5 billion - $11.5 billion",
+    "EPS-diluted-adjusted | $12.75 - $13.75 | $12.00 - $14.00"
+   ],
+   "eps_adjusted": [
+    "EPS-diluted-adjusted | $3.70 | $2.80 | $0.90 | 32.2%"
+   ]
+  },
+  "why": "Free cash flow guidance went up. The profit and EPS ranges narrowed around the same midpoint.",
+  "close": {
+   "guidance_direction": "Haiku answered lowered."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "FDX-0001048911-26-000128": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 22855.0,
+   "eps_gaap": 1.21,
+   "eps_adjusted": 3.74,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "~12% YoY | Compared to the prior forecast of ~11%.",
+    "$18.00 to $18.60 | Compared to the prior forecast of $16.90 to $18.10 per diluted share."
+   ],
+   "eps_adjusted": [
+    "Diluted EPS | $1.21 | $3.74 | $2.73 | $2.93"
+   ]
+  },
+  "why": "Revenue growth and adjusted EPS forecasts both went up.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "LIN-0001654954-26-007052": {
+  "values": {
+   "period_end": null,
+   "revenue_usd_m": 9289.0,
+   "eps_gaap": 4.15,
+   "eps_adjusted": 4.5,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "For the third quarter of 2026, Linde expects adjusted diluted earnings per share in the range of $4.45 to $4.55",
+    "the company expects adjusted diluted earnings per share to be in the range of $17.70 to $17.90"
+   ],
+   "eps_adjusted": [
+    "Adjusted diluted earnings per share was $4.50"
+   ],
+   "period_end": []
+  },
+  "why": "It gives next-quarter and full-year ranges but does not say how they compare with before.",
+  "close": {
+   "period_end": "the release never gives the date, only \"second-quarter 2026\". SEC's data says 2026-06-30. Haiku answered 2026-06-30.",
+   "guidance_direction": "Haiku answered raised."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "DIS-0001744489-26-000056": {
+  "values": {
+   "period_end": "2026-06-27",
+   "revenue_usd_m": 25248.0,
+   "eps_gaap": 1.51,
+   "eps_adjusted": 2.06,
+   "guidance_direction": "maintained"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "We continue to expect fiscal 2026 adjusted EPS growth of approximately 12%, excluding the impact of the 53rd week.",
+    "We expect Q4 total segment operating income of approximately $4.9 billion, including the impact of the 53rd week.",
+    "We are now targeting at least $9 billion in share repurchases in fiscal 2026."
+   ],
+   "eps_adjusted": [
+    "Adjusted EPS(1) increased to $2.06 from $1.61 in Q3 fiscal 2025."
+   ]
+  },
+  "why": "The full-year profit outlook is repeated. A bigger share buyback is not a change in financial results.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "SCHW-0000316709-26-000027": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 7072.0,
+   "eps_gaap": 1.54,
+   "eps_adjusted": 1.62,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [],
+   "eps_adjusted": [
+    "adjusted (1) net income and earnings per share equaled $2.9 billion and $1.62, respectively"
+   ]
+  },
+  "why": "I found no financial guidance in the release.",
+  "close": {},
+  "blind": true,
+  "review": "sample"
+ },
+ "C-0001104659-26-083383": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 24766,
+   "eps_gaap": 3.15,
+   "eps_adjusted": null,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "will allow us to increase our planned dividend by 12% and we have launched our $30 billion buyback plan"
+   ],
+   "eps_adjusted": [],
+   "period_end": [
+    "for the quarter ended June 30, 2026"
+   ],
+   "revenue_usd_m": [
+    "Total revenues, net of interest expense | | 24,766"
+   ],
+   "eps_gaap": [
+    "net income for the second quarter 2026 of $5.8 billion, or $3.15 per diluted share"
+   ]
+  },
+  "why": "I found no financial guidance. It mentions only a dividend increase and a buyback.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "JPM-0001628280-26-065582": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 50172.0,
+   "eps_gaap": 5.57,
+   "eps_adjusted": 5.75,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [],
+   "eps_adjusted": [
+    "NET INCOME OF $15.8 BILLION ($5.75 PER SHARE) EXCLUDING A SIGNIFICANT ITEM"
+   ]
+  },
+  "why": "I found no financial guidance in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "PLD-0001193125-26-422375": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 2388,
+   "eps_gaap": 0.86,
+   "eps_adjusted": 1.6,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "2026 Guidance Low High Net earnings attributable to common stockholders(B) $ 4.05 $ 4.15 Core FFO attributable to common stockholders/unitholders*(B) $ 6.25 $ 6.29"
+   ],
+   "eps_adjusted": [
+    "Core FFO per share - Diluted $ 1.60 $ 1.49 $ 4.73 $ 4.37"
+   ],
+   "period_end": [
+    "Three Months Ended September 30, Nine Months Ended September 30, 2026 2025 2026 2025"
+   ],
+   "revenue_usd_m": [
+    "Total revenues 2,388 2,214 7,111 6,537"
+   ],
+   "eps_gaap": [
+    "Net earnings attributable to common stockholders $ 0.86 $ 0.82 $ 3.04 $ 2.06"
+   ]
+  },
+  "why": "It gives full-year ranges but does not say how they compare with before.",
+  "close": {
+   "guidance_direction": "Haiku answered maintained."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "MSFT-0001193125-26-323632": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 90007,
+   "eps_gaap": 4.81,
+   "eps_adjusted": 4.74,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Business Outlook Microsoft will provide forward-looking guidance in connection with this quarterly earnings announcement on its earnings conference call and webcast."
+   ],
+   "eps_adjusted": [
+    "was $4.74 and increased 23% on a non-GAAP basis"
+   ],
+   "period_end": [
+    "for the quarter ended June 30, 2026"
+   ],
+   "revenue_usd_m": [
+    "Total revenue | 90,007 | 76,441"
+   ],
+   "eps_gaap": [
+    "Diluted earnings per share was $4.81 and increased 32% on a GAAP basis"
+   ]
+  },
+  "why": "Guidance is left for the conference call.",
+  "close": {},
+  "blind": true,
+  "review": "sample"
+ },
+ "AMGN-0000318154-26-000124": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 10054.0,
+   "eps_gaap": 4.37,
+   "eps_adjusted": 6.29,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Total revenues in the range of $38.2 billion to $39.4 billion.",
+    "EPS in the range of $22.30 to $23.50, and a tax rate in the range of 15.0% to 16.5%."
+   ],
+   "eps_adjusted": [
+    "Non-GAAP EPS increased 4% from $6.02 to $6.29"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "LIN-0001654954-26-009199": {
+  "values": {
+   "period_end": null,
+   "revenue_usd_m": 9404.0,
+   "eps_gaap": 3.66,
+   "eps_adjusted": 4.59,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "the company expects adjusted diluted earnings per share to be in the range of $17.82 to $17.92, up 8% to 9% when assuming favorable currency of 2% versus prior year."
+   ],
+   "eps_adjusted": [
+    "adjusted EPS $4.59"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {
+   "period_end": "the release never gives the date, only \"third-quarter 2026\". SEC's data says 2026-09-30. Haiku answered 2026-09-30."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "PGR-0000080661-26-000262": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": null,
+   "eps_gaap": 5.67,
+   "eps_adjusted": null,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "release",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {},
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "F-0000037996-26-000190": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 49526.0,
+   "eps_gaap": 0.5,
+   "eps_adjusted": 0.49,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Company raises low end of full-year adjusted EBIT guidance to between $10.5 billion and $11 billion (from $10 billion to $11 billion); adjusted free cash flow guidance",
+    "Adjusted free cash flow and capital expenditures expectations remain at $6 billion to $7 billion and $9.5 billion to $10.5 billion, respectively."
+   ],
+   "eps_adjusted": [
+    "Adjusted EPS (Diluted) $ 0.45 $ 0.49"
+   ]
+  },
+  "why": "The low end of profit guidance went up; cash flow is unchanged.",
+  "close": {
+   "guidance_direction": "Haiku answered mixed."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "MS-0000895421-26-000288": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 20338.0,
+   "eps_gaap": 3.03,
+   "eps_adjusted": null,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {},
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "COST-0000909832-26-000084": {
+  "values": {
+   "period_end": "2026-08-30",
+   "revenue_usd_m": 95723,
+   "eps_gaap": 6.75,
+   "eps_adjusted": null,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "period_end": [
+    "fiscal year ended August 30, 2026"
+   ],
+   "revenue_usd_m": [
+    "Total revenue | 95,723"
+   ],
+   "eps_gaap": [
+    "Diluted | $6.75"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "TSLA-0001628280-26-066738": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 28046.0,
+   "eps_gaap": 0.22,
+   "eps_adjusted": 0.48,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "period_end": [
+    "30-Sep-26"
+   ],
+   "eps_adjusted": [
+    "non-GAAP) 0.50 0.50 0.41 0.33 0.48"
+   ]
+  },
+  "why": "It talks about plans but gives no numbers for future results.",
+  "close": {
+   "guidance_direction": "it has an Outlook section, but I found only general statements there, not a financial forecast."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "MA-0001141391-26-000122": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 9807.0,
+   "eps_gaap": 5.28,
+   "eps_adjusted": 5.31,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "adjusted diluted EPS of $5.31"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "NOW-0001373715-26-000092": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 4106.0,
+   "eps_gaap": 0.27,
+   "eps_adjusted": 1.0,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "raises full year subscription revenues and free cash flow margin outlook"
+   ],
+   "eps_adjusted": [
+    "Non-GAAP net income per share - basic (2) (3) | $1.00"
+   ]
+  },
+  "why": "Full-year subscription revenue and cash flow margin both went up.",
+  "close": {},
+  "blind": true,
+  "review": "sample"
+ },
+ "AVGO-0001730168-26-000076": {
+  "values": {
+   "period_end": "2026-08-02",
+   "revenue_usd_m": 29591.0,
+   "eps_gaap": 2.68,
+   "eps_adjusted": 3.32,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Fourth quarter revenue guidance of approximately $34.8 billion;"
+   ],
+   "eps_adjusted": [
+    "Non-GAAP diluted EPS of $3.32"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "PFE-0000078003-26-000094": {
+  "values": {
+   "period_end": "2026-06-28",
+   "revenue_usd_m": 15034.0,
+   "eps_gaap": -0.04,
+   "eps_adjusted": 0.77,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Raises full-year 2026 Revenue guidance(2) by $500 million at the midpoint to a range of $60.5 to $62.5 billion, from $59.5 to $62.5 billion previously. \u2013The 2026",
+    "Reaffirms full-year 2026 Adjusted(3) diluted EPS guidance(2) in a range of $2.80 to $3.00. \u2013The 2026 Adjusted(3) diluted EPS guidance takes into consideration our strong",
+    "approximately $4 billion from approximately $5 billion previously."
+   ],
+   "eps_adjusted": [
+    "Adjusted(3) Diluted EPS of $0.77"
+   ]
+  },
+  "why": "Revenue guidance went up and EPS guidance is unchanged.",
+  "close": {
+   "guidance_direction": "expected COVID product sales, one part of revenue, went down."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "SBUX-0000829224-26-000129": {
+  "values": {
+   "period_end": "2026-06-28",
+   "revenue_usd_m": 9322.7,
+   "eps_gaap": 0.91,
+   "eps_adjusted": 0.85,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Raises Fiscal Year 2026 Guidance SEATTLE; July 29, 2026 \u2013 Starbucks Corporation (Nasdaq: SBUX) today reported financial results for its 13-week fiscal third quarter",
+    "The company updates its fiscal year 2026 guidance (all growth targets are relative to fiscal year 2025 non-GAAP measures unless specified):"
+   ],
+   "eps_adjusted": [
+    "Non-GAAP EPS $0.85"
+   ]
+  },
+  "why": "The headline says guidance was raised, and nothing is said to be lowered.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "V-0001403161-26-000103": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 11633.0,
+   "eps_gaap": 2.97,
+   "eps_adjusted": 3.32,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_gaap": [
+    "GAAP net income of $5.6B or $2.97 per share"
+   ],
+   "eps_adjusted": [
+    "non-GAAP net income of $6.3B or $3.32"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "ABBV-0001551152-26-000033": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 17404.0,
+   "eps_gaap": 2.37,
+   "eps_adjusted": 3.82,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Raises 2026 Adjusted Diluted EPS Guidance Range from $13.76 - $13.96 to $13.95 - $13.99, which Includes an Unfavorable Impact of $0.69 Per Share Related to Acquired"
+   ],
+   "eps_adjusted": [
+    "Adjusted Diluted EPS of $3.82"
+   ]
+  },
+  "why": "EPS guidance went up.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "PLD-0001193125-26-305416": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 2425.452,
+   "eps_gaap": 1.13,
+   "eps_adjusted": 1.63,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "period_end": [
+    "Three Months Ended June 30"
+   ],
+   "revenue_usd_m": [
+    "Total revenues 2,425,452"
+   ],
+   "eps_gaap": [
+    "Net earnings per share attributable to common stockholders - Diluted $ 1.13"
+   ],
+   "guidance_direction": [
+    "2026 Guidance Low High Net earnings attributable to common stockholders(B) $ 4.40 $ 4.55 Core FFO attributable to common stockholders/unitholders*(B) $ 6.22 $ 6.30 Core"
+   ],
+   "eps_adjusted": [
+    "Core FFO attributable to common stockholders/unitholders* 1.63"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {
+   "guidance_direction": "Haiku answered maintained."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "WFC-0000072971-26-000318": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 21870.0,
+   "eps_gaap": 1.87,
+   "eps_adjusted": null,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {},
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "AXP-0000004962-26-000405": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 20062.0,
+   "eps_gaap": 5.42,
+   "eps_adjusted": 4.68,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "we are raising our full-year EPS guidance to between $18.30 and $18.60 ($17.60-$17.90 adjusted), 4 and we're on track to deliver another year of 10 percent revenue"
+   ],
+   "eps_adjusted": [
+    "Adjusted EPS 1 | $4.68"
+   ]
+  },
+  "why": "EPS guidance went up.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "UPS-0001628280-26-067381": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 22900,
+   "eps_gaap": 1.37,
+   "eps_adjusted": 1.69,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "release",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "revenue_usd_m": [
+    "consolidated revenue of $22.9 billion"
+   ],
+   "guidance_direction": [
+    "Raises Full-year 2026 Outlook for Consolidated Revenue to ~$92.6B, Non-GAAP Adj.",
+    "The company confirms the following for the full year 2026:"
+   ],
+   "eps_adjusted": [
+    "Adj. Diluted EPS of $1.69"
+   ]
+  },
+  "why": "Revenue, profit, EPS and cash flow guidance all went up.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "DIS-0001744489-26-000065": {
+  "values": {
+   "period_end": "2026-10-03",
+   "revenue_usd_m": 25947,
+   "eps_gaap": 1.51,
+   "eps_adjusted": 1.77,
+   "guidance_direction": "maintained"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "period_end": [
+    "Oct. 3, 2026"
+   ],
+   "revenue_usd_m": [
+    "Revenues | $25,947"
+   ],
+   "eps_gaap": [
+    "to $1.51 from $0.73"
+   ],
+   "guidance_direction": [
+    "We continue to expect double-digit growth in adjusted EPS in fiscal 2027, excluding the impact of the 53rd week.",
+    "We now expect the program to realize annual run-rate operating expense savings of approximately $3 billion by fiscal 2029."
+   ],
+   "eps_adjusted": [
+    "Adjusted EPS increased to $1.77"
+   ]
+  },
+  "why": "It repeats its forecast of double-digit EPS growth for fiscal 2027.",
+  "close": {
+   "guidance_direction": "\"now expect\" about $3 billion of savings could be read as an increase, but no earlier figure is given. Haiku answered new."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "BA-0001628280-26-067411": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 24188.0,
+   "eps_gaap": -0.26,
+   "eps_adjusted": -0.34,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "Core loss per share | ($0.34)"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "RTX-0000101829-26-000025": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 24708.0,
+   "eps_gaap": 1.57,
+   "eps_adjusted": 1.89,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "up from $92.5 - $93.5 billion",
+    "of $7.10 - $7.25, up from $6.70 - $6.90"
+   ],
+   "eps_adjusted": [
+    "Adjusted EPS* of $1.89"
+   ]
+  },
+  "why": "Sales, EPS and cash flow guidance all went up.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "VZ-0000732712-26-000049": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 34313.0,
+   "eps_gaap": 1.25,
+   "eps_adjusted": 1.31,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "period_end": [
+    "3 Mos. Ended 9/30/26"
+   ],
+   "guidance_direction": [
+    "Verizon is raising its full-year 2026 guidance as follows:",
+    "up from 6.0 to 7.0 percent."
+   ],
+   "eps_adjusted": [
+    "Adjusted EPS\u00b9 of $1.31"
+   ]
+  },
+  "why": "EPS, cash flow and customer growth guidance went up; capital spending is unchanged.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "NEE-0000753308-26-000077": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 8090.0,
+   "eps_gaap": 2.28,
+   "eps_adjusted": 1.24,
+   "guidance_direction": "maintained"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "NextEra Energy's long-term financial expectations remain unchanged.",
+    "NextEra Energy continues to expect 2026 adjusted earnings per share to be in the range of $3.92 to $4.02 and is targeting the high end of that range."
+   ],
+   "eps_adjusted": [
+    "adjusted basis, NextEra Energy's 2026 third-quarter earnings were $2.592 billion, or $1.24"
+   ]
+  },
+  "why": "It repeats its earlier expectations.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "GILD-0000882095-26-000028": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 7803.0,
+   "eps_gaap": -8.45,
+   "eps_adjusted": -6.75,
+   "guidance_direction": "mixed"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Previously $30,000 to $30,400 Product sales excluding Veklury | $29,800 | $30,100 | Previously $29,400 to $29,800 Veklury | ~ $300 | Previously ~ $600 Diluted loss per",
+    "Previously $(3.25) to $(2.85) Non-GAAP diluted loss per share | $(0.65) | $(0.30) | Previously $(1.05) to $(0.65) Our full year 2026 GAAP and non-GAAP diluted loss per",
+    "Previously $(1.05) to $(0.65) Our full year 2026 GAAP and non-GAAP diluted loss per share guidance includes the impact of approximately $9.08 due to acquired IPR&D"
+   ],
+   "eps_adjusted": [
+    "Non-GAAP Diluted Loss Per Share was $(6.75)"
+   ]
+  },
+  "why": "Sales and non-GAAP EPS guidance improved, but the expected GAAP loss got bigger.",
+  "close": {
+   "guidance_direction": "Haiku answered raised."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "T-0000732717-26-000370": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 32300,
+   "eps_gaap": 0.13,
+   "eps_adjusted": 0.65,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "revenue_usd_m": [
+    "Revenues totaled $32.3 billion"
+   ],
+   "eps_gaap": [
+    "Diluted EPS from continuing operations was $0.13"
+   ],
+   "guidance_direction": [
+    "AT&T is increasing its outlook for 2026 adjusted EPS* and lowering its long-term outlook for capital investment.",
+    "AT&T maintains its long-term outlook for improved growth in adjusted EBITDA* and adjusted EPS* and higher free cash flow* through 2028, its plans to return $45 billion+"
+   ],
+   "eps_adjusted": [
+    "adjusted EPS* was $0.65"
+   ]
+  },
+  "why": "EPS guidance went up. Planned investment went down, which helps cash flow.",
+  "close": {
+   "guidance_direction": "planned investment was lowered. I count lower spending as good for cash, so this is \"raised\" and not \"mixed\". Haiku answered mixed."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "BAC-0000070858-26-000481": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 29958.0,
+   "eps_gaap": 0.91,
+   "eps_adjusted": 1.08,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "adjusted EPS of $1.082"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "NFLX-0001065280-26-000290": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 12874.176,
+   "eps_gaap": 0.87,
+   "eps_adjusted": null,
+   "guidance_direction": "lowered"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "This is 0.2% below the mid-point of our prior 2026 revenue forecast range - while subscription revenue growth has outperformed our expectations, we currently expect 2026",
+    "we currently expect 2026 ad revenue of ~$2.7B vs. approximately $3B previously (due to slightly slower than expected rollout of some ad product capabilities)."
+   ]
+  },
+  "why": "Expected 2026 revenue is slightly below the middle of the earlier range, and ad revenue was cut.",
+  "close": {
+   "guidance_direction": "the new revenue figure is still inside the earlier range, so \"maintained\" is possible."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "XOM-0002115436-26-000018": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": null,
+   "eps_gaap": 3.72,
+   "eps_adjusted": 4.23,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "release",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "Non-GAAP) | 40,957 | 22,457 | +18,500 3.72 | 3.48 | +0.24 | Earnings Per Common Share (U.S. GAAP) \u00b9 | 8.18 | 5.16 | +3.02 4.23"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "AMAT-0001628280-26-073360": {
+  "values": {
+   "period_end": "2026-10-25",
+   "revenue_usd_m": 10409,
+   "eps_gaap": 3.4,
+   "eps_adjusted": 4.16,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "period_end": [
+    "fiscal year ended Oct. 25, 2026"
+   ],
+   "revenue_usd_m": [
+    "Revenue | $10,409"
+   ],
+   "eps_gaap": [
+    "Quarterly GAAP EPS $3.40"
+   ],
+   "guidance_direction": [
+    "total revenue and non-GAAP diluted EPS for the first quarter of fiscal 2027 are expected to be as follows: Q1 FY2027 (In millions, except per share amounts) Total"
+   ],
+   "eps_adjusted": [
+    "non-GAAP EPS $4.16"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "PFE-0000078003-26-000125": {
+  "values": {
+   "period_end": "2026-09-27",
+   "revenue_usd_m": 16583.0,
+   "eps_gaap": 0.56,
+   "eps_adjusted": 0.87,
+   "guidance_direction": "mixed"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "(previously $60.5 to $62.5 billion) Adjusted (3) SI&A Expenses | $12.5 to $13.5 billion Adjusted (3) R&D Expenses | $10.8 to $11.8 billion (previously $10.5 to $11.5",
+    "(previously $2.80 to $3.00) CAPITAL ALLOCATION During the first nine months of 2026, Pfizer deployed its capital in a variety of ways, which primarily included:",
+    "$10.8 to $11.8 billion (previously $10.5 to $11.5 billion) Effective Tax Rate on Adjusted (3) Income | Approximately 15.0% Adjusted (3) Diluted EPS | $2.95 to $3.05"
+   ],
+   "eps_adjusted": [
+    "Adjusted(3) Diluted EPS of $0.87"
+   ]
+  },
+  "why": "Revenue and EPS guidance went up, but expected R&D cost also went up.",
+  "close": {
+   "guidance_direction": "the company calls this a raise. Our rule counts higher expected costs as down, which makes it \"mixed\". Haiku answered raised."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "TMO-0000097745-26-000173": {
+  "values": {
+   "period_end": "2026-09-26",
+   "revenue_usd_m": 12137.0,
+   "eps_gaap": 4.64,
+   "eps_adjusted": 6.68,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "The company will provide updated 2026 financial guidance during its earnings conference call this morning at 7:00 a.m."
+   ],
+   "eps_adjusted": [
+    "adjusted EPS grew 15% to $6.68"
+   ]
+  },
+  "why": "It says guidance will be given on the call, not here.",
+  "close": {},
+  "blind": true,
+  "review": "sample"
+ },
+ "GS-0000886982-26-000294": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 20338.0,
+   "eps_gaap": 20.98,
+   "eps_adjusted": null,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {},
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "HON-0000773840-26-000141": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 4994.0,
+   "eps_gaap": 2.08,
+   "eps_adjusted": 2.27,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "$8.05 - $8.35 | $8.40 - $8.45 Adjusted Earnings Growth 3 | 25% - 29% | 30% - 31% Operating Cash Flow | ~$2.1B | ~$2.1B Free Cash Flow 4 | ~$2.0B | ~$2.1B 1 | See",
+    "Raising full-year organic revenue, adjusted EPS and free cash flow guidance; expect segment margin to be at previous high end of guidance CHARLOTTE, N.C., October 22,"
+   ],
+   "eps_adjusted": [
+    "adjusted EPS1 of $2.27"
+   ]
+  },
+  "why": "Sales, margin, EPS and cash flow guidance all went up.",
+  "close": {
+   "eps_gaap": "2.08 is the total. The headline 2.40 is for continuing operations only."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "NFLX-0001065280-26-000211": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 12559.938,
+   "eps_gaap": 0.8,
+   "eps_adjusted": null,
+   "guidance_direction": "maintained"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Our 2026 outlook is consistent with our prior forecast: we are narrowing our revenue forecast to $51.0-$51.4B, which represents 13%-14% growth (~12% F/X neutral), driven",
+    "both consistent with our prior guidance."
+   ]
+  },
+  "why": "The range was narrowed and is described as consistent with the earlier one.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "COP-0001163165-26-000030": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": null,
+   "eps_gaap": 3.23,
+   "eps_adjusted": 3.24,
+   "guidance_direction": "maintained"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "release",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Reaffirmed full-year guidance items.",
+    "All full-year guidance items remain unchanged."
+   ],
+   "eps_adjusted": [
+    "adjusted earnings per share of $3.24"
+   ]
+  },
+  "why": "It says all full-year guidance is unchanged.",
+  "close": {
+   "revenue_usd_m": "the release never states total revenue. SEC's data has two candidates, 19,161 and 18,088."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "VZ-0000732712-26-000040": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 34253.0,
+   "eps_gaap": 0.92,
+   "eps_adjusted": 1.3,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "period_end": [
+    "3 Mos. Ended 6/30/26"
+   ],
+   "guidance_direction": [
+    "Raised full year guidance for mobility and broadband service revenue, cash flow from operations, free cash flow\u00b9 and adjusted earnings per share (EPS)\u00b9",
+    "Verizon is raising guidance as follows:"
+   ],
+   "eps_adjusted": [
+    "excluding special items, was $1.30"
+   ]
+  },
+  "why": "Revenue, EPS and cash flow guidance went up; capital spending is unchanged.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "NOW-0001373715-26-000072": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 3987.0,
+   "eps_gaap": 0.29,
+   "eps_adjusted": 0.9,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "We are raising our FY 2026 subscription revenues guidance to reflect the net new ACV strength.",
+    "Our FY 2026 gross margin guidance reflects more customers utilizing our hyperscaler partnerships and an acceleration of customer AI adoption."
+   ],
+   "eps_adjusted": [
+    "Non-GAAP net income per share - basic (2) (3) | $0.90"
+   ]
+  },
+  "why": "Full-year subscription revenue guidance went up.",
+  "close": {
+   "guidance_direction": "the comment on gross margin may hint at a cut, but the release does not say so."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "MU-0000723125-26-000042": {
+  "values": {
+   "period_end": "2026-12-03",
+   "revenue_usd_m": 63613.0,
+   "eps_gaap": 41.19,
+   "eps_adjusted": 39.93,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "guidance for the second quarter of 2027: FQ2-27 | GAAP (1) Outlook | Non-GAAP (2) Outlook Revenue | $68.0 billion \u00b1 $1.5 billion | $68.0 billion \u00b1 $1.5 billion Gross"
+   ],
+   "eps_adjusted": [
+    "Non-GAAP net income of $45.90 billion, or $39.93"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "AVGO-0001730168-26-000089": {
+  "values": {
+   "period_end": "2026-11-01",
+   "revenue_usd_m": 35442,
+   "eps_gaap": 3.22,
+   "eps_adjusted": 3.91,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "period_end": [
+    "fiscal year ended November 1, 2026"
+   ],
+   "revenue_usd_m": [
+    "Revenue | $35,442"
+   ],
+   "eps_gaap": [
+    "GAAP diluted EPS of $3.22"
+   ],
+   "guidance_direction": [
+    "First quarter revenue guidance of approximately $38.7 billion;"
+   ],
+   "eps_adjusted": [
+    "Non-GAAP diluted EPS of $3.91"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "MRK-0001104659-26-119825": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 18085.0,
+   "eps_gaap": 2.04,
+   "eps_adjusted": 2.49,
+   "guidance_direction": "mixed"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "$66.8 billion to $67.3 billion | $66.3 billion to $67.3 billion Non-GAAP Gross margin 3 | Approximately 81% | Approximately 81% Non-GAAP Operating expenses 3** | $42.4",
+    "$42.4 billion to $42.9 billion | $42.0 billion to $42.7 billion Non-GAAP Other (income) expense, net 3 | Approximately $1.4 billion expense | Approximately $1.4 billion",
+    "$2.77 to $2.82 | $2.66 to $2.76 Share count (assuming dilution) | Approximately 2.48 billion | Approximately 2.48 billion *The Company does not have any non-GAAP"
+   ],
+   "eps_adjusted": [
+    "Non-GAAP EPS Was $2.49"
+   ]
+  },
+  "why": "Sales and EPS guidance went up, but expected operating costs also went up.",
+  "close": {
+   "guidance_direction": "the company calls this a raise. Our rule counts higher expected costs as down, which makes it \"mixed\"."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "PEP-0000077476-26-000050": {
+  "values": {
+   "period_end": "2026-09-05",
+   "revenue_usd_m": 25274.0,
+   "eps_gaap": 2.23,
+   "eps_adjusted": 2.34,
+   "guidance_direction": "mixed"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Core EPS | +2.5% to +3.5% | Low-end of +5% to +7% Capital Spending | Below 5% of net revenue | Below 5% of net revenue Free Cash Flow Conversion Ratio | At least 80",
+    "Net Revenue | Approximately +6% | +4% to +6% Core Annual Effective Tax Rate (c) | Approximately 21% | Approximately 22% Core Constant Currency EPS | +1% to +2% | Low-end"
+   ],
+   "eps_adjusted": [
+    "Core EPS | $2.34"
+   ]
+  },
+  "why": "EPS guidance was cut, while net revenue moved to the top of its earlier range.",
+  "close": {
+   "guidance_direction": "the revenue gain comes from currency and acquisitions, so \"lowered\" is also reasonable."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "CVX-0000093410-26-000196": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 67798.0,
+   "eps_gaap": 5.06,
+   "eps_adjusted": 5.28,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "Adjusted earnings were $10.4 billion ($5.28"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": true,
+  "review": "sample"
+ },
+ "INTC-0000050863-26-000155": {
+  "values": {
+   "period_end": "2026-06-27",
+   "revenue_usd_m": 16128.0,
+   "eps_gaap": -2.16,
+   "eps_adjusted": 0.42,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Intel's guidance for the third quarter of 2026 includes both GAAP and non-GAAP estimates as follows: Q3 2026 | GAAP | Non-GAAP Revenue | $15.8-16.8 billion Gross margin",
+    "we are meaningfully increasing our investments in equipment, clean room space, and substrates.\u201d Q2 2026 Financial Results GAAP | Non-GAAP Q2 2026 | Q2 2025 | vs."
+   ],
+   "eps_adjusted": [
+    "non-GAAP EPS attributable to Intel was $0.42"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {
+   "guidance_direction": "the CFO says investment is increasing, but gives no figure and does not call it a guidance change."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "LOW-0000060667-26-000113": {
+  "values": {
+   "period_end": "2026-07-31",
+   "revenue_usd_m": 25956.0,
+   "eps_gaap": 4.27,
+   "eps_adjusted": 4.4,
+   "guidance_direction": "lowered"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "(previously $92.0 to 94.0 billion)",
+    "(previously flat to up 2%)",
+    "(previously $12.25 to $12.75)"
+   ],
+   "eps_adjusted": [
+    "Adjusted Diluted EPS1 of $4.40"
+   ]
+  },
+  "why": "Every changed item moved to the bottom of its earlier range.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "COST-0000909832-26-000181": {
+  "values": {
+   "period_end": "2026-11-22",
+   "revenue_usd_m": 75767.0,
+   "eps_gaap": 5.66,
+   "eps_adjusted": null,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {},
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "NKE-0000320187-26-000184": {
+  "values": {
+   "period_end": "2026-08-31",
+   "revenue_usd_m": 11213.0,
+   "eps_gaap": 0.48,
+   "eps_adjusted": null,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Revenues are expected to decline high-single digits in fiscal 2027."
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {
+   "guidance_direction": "Haiku answered lowered."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "BKNG-0001075531-26-000036": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 7352.0,
+   "eps_gaap": 2.53,
+   "eps_adjusted": 2.54,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Increased our expected annual run-rate savings through the Transformation Program(1) to approximately $650 million, and expect to realize these run-rate savings by the",
+    "guidance for the third quarter and full year of 2026 is as follows: Global travel demand has remained resilient so far in the third quarter, supported by healthy"
+   ],
+   "eps_adjusted": [
+    "Adjusted EPS $2.54"
+   ]
+  },
+  "why": "It increased its expected cost savings. The rest has no link to earlier guidance.",
+  "close": {
+   "guidance_direction": "the main guidance on its own would be \"new\". Only the savings target is said to have gone up."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "CRM-0001108524-26-000258": {
+  "values": {
+   "period_end": "2026-10-31",
+   "revenue_usd_m": 11630.0,
+   "eps_gaap": 2.47,
+   "eps_adjusted": 4.14,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Raises midpoint of full year FY27 revenue guidance by $75M, $175M in CC, now expects full year FY27 revenue of $46.25 billion to $46.40 billion, up 11% - 12% Y/Y and",
+    "Updates full year FY27 GAAP operating margin guidance to 20.0%, and maintains non-GAAP operating margin guidance of 34.3%"
+   ],
+   "eps_adjusted": [
+    "non-GAAP diluted net income per share of $4.14"
+   ]
+  },
+  "why": "Revenue guidance went up; margins and cash flow are kept.",
+  "close": {
+   "guidance_direction": "GAAP margin guidance was \"updated\" without saying which way."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "MCD-0000063908-26-000067": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 7099.0,
+   "eps_gaap": 3.32,
+   "eps_adjusted": 3.38,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "Excluding the current year charges described above of $0.06 per share, diluted earnings per share was $3.38"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "MCD-0000063908-26-000080": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 7157.0,
+   "eps_gaap": 3.51,
+   "eps_adjusted": 3.57,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "Excluding the current year charges described above of $0.06 per share, diluted earnings per share was $3.57"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "CVX-0000093410-26-000162": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 70055.0,
+   "eps_gaap": 6.11,
+   "eps_adjusted": 6.06,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "Adjusted earnings were $12.0 billion ($6.06"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": true,
+  "review": "sample"
+ },
+ "DUK-0001326160-26-000037": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 7592,
+   "eps_gaap": 1.38,
+   "eps_adjusted": 1.43,
+   "guidance_direction": "maintained"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "period_end": [
+    "Three Months Ended June 30, 2026"
+   ],
+   "revenue_usd_m": [
+    "Total operating revenues | 7,592"
+   ],
+   "eps_gaap": [
+    "Second-quarter 2026 reported EPS of $1.38"
+   ],
+   "guidance_direction": [
+    "The company is reaffirming its 2026 adjusted EPS guidance of $6.55 to $6.80 and long-term adjusted EPS growth rate of 5% to 7% through 2030 off the 2025 midpoint of"
+   ],
+   "eps_adjusted": [
+    "adjusted EPS of $1.43"
+   ]
+  },
+  "why": "It reaffirms its EPS guidance.",
+  "close": {},
+  "blind": true,
+  "review": "sample"
+ },
+ "KO-0001628280-26-067403": {
+  "values": {
+   "period_end": "2026-10-02",
+   "revenue_usd_m": 13380.0,
+   "eps_gaap": 0.93,
+   "eps_adjusted": 0.91,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "At least 5% growth | Approx. 5% growth Comparable net revenues (non-GAAP) |",
+    "Raises Full Year Guidance Global Unit Case Volume Grew 5% Net Revenues Grew 7%; Organic Revenues (Non-GAAP) Grew 7% Operating Income Grew 12%; Comparable Currency"
+   ],
+   "eps_adjusted": [
+    "Non-GAAP) Grew 11% to $0.91"
+   ]
+  },
+  "why": "Revenue, EPS and cash flow guidance all went up.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "XOM-0002115436-26-000006": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": null,
+   "eps_gaap": 3.48,
+   "eps_adjusted": 3.52,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "release",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "non-GAAP) | 23,452 | 14,555 | +8,897 3.48 | 1.00 | +2.48 | Earnings Per Common Share (U.S. GAAP) \u00b9 | 4.47 | 3.40 | +1.07 3.52"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "AXP-0000004962-26-000318": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 19637.0,
+   "eps_gaap": 4.53,
+   "eps_adjusted": null,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "we are raising our full-year revenue growth guidance to 10 percent and plan to reinvest this outperformance in growth initiatives given the significant opportunities we",
+    "We continue to expect full-year EPS of $17.30 to $17.90."
+   ]
+  },
+  "why": "Revenue growth guidance went up and EPS guidance is unchanged.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "UBER-0001543151-26-000027": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 14191.0,
+   "eps_gaap": 1.17,
+   "eps_adjusted": 0.81,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Gross Bookings of $58.25 billion to $60.25 billion, representing growth of 18% to 22% YoY on a constant-currency basis."
+   ],
+   "eps_adjusted": [
+    "Non-GAAP EPS of $0.81"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "SLB-0001193125-26-315068": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 8972.0,
+   "eps_gaap": 0.52,
+   "eps_adjusted": 0.55,
+   "guidance_direction": "maintained"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "is still expected to be approximately $2.5 billion."
+   ],
+   "eps_adjusted": [
+    "excluding charges and credits, of $0.55"
+   ]
+  },
+  "why": "It repeats its capital spending guidance.",
+  "close": {
+   "guidance_direction": "the only repeated figure is capital spending, plus a revenue target for one business in 2027."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "JPM-0001628280-26-048078": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 57347.0,
+   "eps_gaap": 7.7,
+   "eps_adjusted": 6.14,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "EXCLUDING SIGNIFICANT ITEMS OF $16.9 BILLION ($6.14"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": true,
+  "review": "sample"
+ },
+ "BA-0001628280-26-049929": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 24560.0,
+   "eps_gaap": -0.67,
+   "eps_adjusted": -0.76,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "eps_adjusted": [
+    "non-GAAP)* of ($0.76)"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "BMY-0000014272-26-000022": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 13069.0,
+   "eps_gaap": 1.05,
+   "eps_adjusted": 1.35,
+   "guidance_direction": "mixed"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "~$49.0 - $50.0 billion | ~$49.75 - $50.25 billion Gross Margin % | ~69% - 70% | No change Operating Expenses 3 | ~$16.5 billion | No change Other income/(expense) |",
+    "$6.75 - $7.00 | $6.35 - $6.55 Acquired IPRD Charges & Licensing Income Included in Diluted EPS | $(0.02) | $(0.60) 1 See \"Use of Non-GAAP Financial Information.\" 6 2"
+   ],
+   "eps_adjusted": [
+    "non-GAAP EPS was $1.35"
+   ]
+  },
+  "why": "Revenue guidance went up, but EPS guidance went down.",
+  "close": {},
+  "blind": true,
+  "review": "sample"
+ },
+ "AMD-0000002488-26-000121": {
+  "values": {
+   "period_end": "2026-06-27",
+   "revenue_usd_m": 11536.0,
+   "eps_gaap": 1.38,
+   "eps_adjusted": 1.66,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "AMD expects revenue to be approximately $13 billion, plus or minus $300 million."
+   ],
+   "eps_adjusted": [
+    "operating income was $3.1 billion, net income was $2.8 billion and diluted earnings per share was $1.66"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "AAPL-0000320193-26-000024": {
+  "values": {
+   "period_end": "2026-09-26",
+   "revenue_usd_m": 114477,
+   "eps_gaap": 2.1,
+   "eps_adjusted": null,
+   "guidance_direction": "none"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "release",
+   "eps_gaap": "release",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "period_end": [
+    "fourth quarter ended September 26, 2026"
+   ],
+   "revenue_usd_m": [
+    "Total net sales (1) | 114,477"
+   ],
+   "eps_gaap": [
+    "Diluted earnings per share was $2.10"
+   ]
+  },
+  "why": "No financial forecast in the release.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "IBM-0000051143-26-000093": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 17103.0,
+   "eps_gaap": 2.3,
+   "eps_adjusted": 2.95,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Raises outlook for full-year free cash flow ARMONK, N.Y., October 21, 2026 . . . IBM (NYSE: IBM) today announced third-quarter 2026 earnings results.",
+    "The company continues to expect full-year constant currency revenue growth in the range of four-to-five percent."
+   ],
+   "eps_adjusted": [
+    "Non-GAAP) | $10.0B | 58.5% | $3.3B | 19.3% | $2.8B | $2.95"
+   ]
+  },
+  "why": "Cash flow guidance went up; revenue growth guidance is unchanged.",
+  "close": {
+   "eps_gaap": "Haiku answered 2.31."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "HON-0000773840-26-000120": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 9719.0,
+   "eps_gaap": 17.83,
+   "eps_adjusted": 4.52,
+   "guidance_direction": "mixed"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "$19.9B - $20.2B | $19.8B - $20.0B Organic Growth | 2% - 3% | 3% - 4% Segment Margin 2 | 19.8% - 20.3% | 20.1% - 20.5% Expansion | Up 220 - 270 bps | Up 250 - 290 bps",
+    "$7.90 - $8.30 | $8.05 - $8.35 Adjusted Earnings Growth 3 | 22% - 28% | 25% - 29% Operating Cash Flow | ~$2.1B | ~$2.1B Free Cash Flow 4 | ~$2.0B | ~$2.0B 1 | See"
+   ],
+   "eps_adjusted": [
+    "adjusted EPS1 of $4.52"
+   ]
+  },
+  "why": "Organic growth, margin and EPS guidance went up, but total sales guidance went down.",
+  "close": {
+   "revenue_usd_m": "9,719 includes the aerospace business that was split off. The remaining company's sales were $5.2 billion.",
+   "eps_gaap": "17.83 includes the aerospace business. Without it the figure is 16.65.",
+   "eps_adjusted": "4.52 includes the aerospace business. Without it the figure is 1.95."
+  },
+  "blind": false,
+  "review": "close"
+ },
+ "JNJ-0000200406-26-000189": {
+  "values": {
+   "period_end": null,
+   "revenue_usd_m": 25399.0,
+   "eps_gaap": 0.09,
+   "eps_adjusted": 2.59,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "release",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "increasing adjusted EPS* guidance by $0.06 to $11.10 or 2.9% at the midpoint"
+   ],
+   "eps_adjusted": [
+    "adjusted EPS* of $2.59"
+   ]
+  },
+  "why": "Sales and EPS guidance both went up.",
+  "close": {
+   "period_end": "the release never gives the date, only \"third-quarter 2026\". SEC's data says 2026-09-27. Haiku answered 2026-09-30."
+  },
+  "blind": false,
+  "review": "disagree"
+ },
+ "RTX-0000101829-26-000030": {
+  "values": {
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 24965.0,
+   "eps_gaap": 1.89,
+   "eps_adjusted": 2.26,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "up from $95.0 - $96.0 billion",
+    "of $7.65 - $7.75, up from $7.10 - $7.25"
+   ],
+   "eps_adjusted": [
+    "Adjusted EPS* of $2.26"
+   ]
+  },
+  "why": "Sales, EPS and cash flow guidance all went up.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "CVS-0000064803-26-000097": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 106096.0,
+   "eps_gaap": 2.31,
+   "eps_adjusted": 2.58,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "to $7.90 to $8.10 from $7.30 to $7.50"
+   ],
+   "eps_adjusted": [
+    "Adjusted EPS of $2.58"
+   ]
+  },
+  "why": "EPS and cash flow guidance went up.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "LMT-0001628280-26-066780": {
+  "values": {
+   "period_end": "2026-09-27",
+   "revenue_usd_m": 20711.0,
+   "eps_gaap": 7.97,
+   "eps_adjusted": null,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "the second consecutive quarter we have raised our financial guidance.\u201d 1 Summary Financial Results (in millions, except per share data) | Quarters Ended | Nine Months",
+    "~$30.35 - $30.75 | $29.95 - $30.65 Cash from operations | ~$10,000 - $10,200 | $9,200 - $9,400 Capital expenditures | ~$2,100 - $2,300 | $2,000 - $2,400 Free cash flow 1"
+   ]
+  },
+  "why": "Sales, EPS and cash flow guidance went up.",
+  "close": {},
+  "blind": false,
+  "review": null
+ },
+ "ABT-0001628280-26-048377": {
+  "values": {
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 12593.0,
+   "eps_gaap": 0.53,
+   "eps_adjusted": 1.31,
+   "guidance_direction": "raised"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "compared to previous range of $5.38 to $5.58 \u2013Abbott returned $2.1 billion to shareholders in the second quarter in the form of dividends and share repurchases ABBOTT",
+    "Abbott reaffirms full-year 2026 comparable sales growth guidance of 6.5% to 7.5%1 \u2013Abbott raises full-year 2026 adjusted diluted EPS guidance range to $5.45 to $5.60,"
+   ],
+   "eps_adjusted": [
+    "adjusted diluted EPS of $1.31"
+   ]
+  },
+  "why": "EPS guidance went up; sales growth guidance is unchanged.",
+  "close": {},
+  "blind": true,
+  "review": "sample"
+ },
+ "ORCL-0001193125-26-387905": {
+  "values": {
+   "period_end": "2026-08-31",
+   "revenue_usd_m": 19345.0,
+   "eps_gaap": 1.56,
+   "eps_adjusted": 1.92,
+   "guidance_direction": "new"
+  },
+  "sources": {
+   "period_end": "sec",
+   "revenue_usd_m": "sec",
+   "eps_gaap": "sec",
+   "eps_adjusted": "release",
+   "guidance_direction": "release"
+  },
+  "quotes": {
+   "guidance_direction": [
+    "Total revenues are expected to grow between 30% and 34% in constant currency and USD.",
+    "For fiscal year 2027, we now expect total revenue to be at least $90 billion, and non-GAAP EPS to be at $8.10."
+   ],
+   "eps_adjusted": [
+    "non-GAAP Earnings per Share up 30% in USD and constant currency to $1.92"
+   ]
+  },
+  "why": "It gives a forecast, with nothing about earlier figures.",
+  "close": {
+   "guidance_direction": "\"we now expect\" suggests a change, but the release does not say which way."
+  },
+  "blind": false,
+  "review": "close"
+ }
+}

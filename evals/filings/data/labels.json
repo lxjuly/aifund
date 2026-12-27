@@ -1,0 +1,384 @@
+{
+ "ABBV-0001551152-26-000030": {
+  "labeled_at": "2026-12-24T06:40:00.000Z",
+  "note": "Marked by Claude: guidance table only",
+  "status": "skip",
+  "text_sha256": "a799f0c1770bbd38f78c39bda7e783f69101f709520e53a63e03216f0bd39084",
+  "values": null
+ },
+ "ADBE-0000796343-26-000147": {
+  "guidance_suggested": "raised",
+  "labeled_at": "2026-12-27T04:01:36.268Z",
+  "note": "",
+  "sources": {
+   "eps_adjusted": "release",
+   "eps_gaap": "sec",
+   "guidance_direction": "hand",
+   "period_end": "sec",
+   "revenue_usd_m": "sec"
+  },
+  "status": "ok",
+  "text_sha256": "030dc40d15f013e1a53ef195ef1d721b769d82dcddeda6f12c85a84f716da6ab",
+  "values": {
+   "eps_adjusted": 6.13,
+   "eps_gaap": 4.62,
+   "guidance_direction": "raised",
+   "period_end": "2026-08-28",
+   "revenue_usd_m": 6760.0
+  }
+ },
+ "BKNG-0001075531-26-000044": {
+  "labeled_at": "2026-12-25T06:20:00.000Z",
+  "note": "Corrected by Claude with approval: period_end, revenue, guidance",
+  "status": "ok",
+  "text_sha256": "be3d6cd3c0f72068d56faa7aa6129449a44e9f8a075f10122cd897f99b9d3478",
+  "values": {
+   "eps_adjusted": 4.66,
+   "eps_gaap": 3.61,
+   "guidance_direction": "new",
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 8893.0
+  }
+ },
+ "CSCO-0000858877-26-000106": {
+  "guidance_suggested": "new",
+  "labeled_at": "2026-12-25T18:36:25.779Z",
+  "note": "",
+  "sources": {
+   "eps_adjusted": "release",
+   "eps_gaap": "release",
+   "guidance_direction": "hand",
+   "period_end": "release",
+   "revenue_usd_m": "release"
+  },
+  "status": "ok",
+  "text_sha256": "12da70c3d350b6c50e64c101d8f7b3996de8d67102505965385fd42276518f79",
+  "values": {
+   "eps_adjusted": 1.22,
+   "eps_gaap": 0.97,
+   "guidance_direction": "raised",
+   "period_end": "2026-07-25",
+   "revenue_usd_m": 17252.0
+  }
+ },
+ "CVS-0000064803-26-000107": {
+  "guidance_blind": "raised",
+  "guidance_suggested": "raised",
+  "labeled_at": "2026-12-27T03:45:20.544Z",
+  "note": "",
+  "sources": {
+   "eps_adjusted": "release",
+   "eps_gaap": "sec",
+   "guidance_direction": "hand",
+   "period_end": "sec",
+   "revenue_usd_m": "sec"
+  },
+  "status": "ok",
+  "text_sha256": "7961d2dc5756a95b831aa4f1013bbb1f3642331efe3c00983e54b5480c858e8b",
+  "values": {
+   "eps_adjusted": 2.09,
+   "eps_gaap": 1.68,
+   "guidance_direction": "raised",
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 108399.0
+  }
+ },
+ "DE-0001104659-26-098904": {
+  "labeled_at": "2026-12-25T06:07:23.339Z",
+  "note": "",
+  "status": "ok",
+  "text_sha256": "4b62258deed409d2d48f95e2edd1977792a3a849b7b8a64bfea1cdd6b718bb0f",
+  "values": {
+   "eps_adjusted": null,
+   "eps_gaap": 5.1,
+   "guidance_direction": "raised",
+   "period_end": "2026-08-02",
+   "revenue_usd_m": 12608.0
+  }
+ },
+ "DE-0001104659-26-131741": {
+  "labeled_at": "2026-12-25T06:20:00.000Z",
+  "note": "Corrected by Claude with approval: revenue, guidance",
+  "status": "ok",
+  "text_sha256": "8ca16facdffb089452c404a63b112ee1cfea431d4a2d3e86dec939eca5ca1218",
+  "values": {
+   "eps_adjusted": null,
+   "eps_gaap": 3.89,
+   "guidance_direction": "new",
+   "period_end": "2026-11-01",
+   "revenue_usd_m": 12115.0
+  }
+ },
+ "DUK-0001326160-26-000048": {
+  "guidance_suggested": "maintained",
+  "labeled_at": "2026-12-27T03:37:17.843Z",
+  "note": "",
+  "sources": {
+   "eps_adjusted": "release",
+   "eps_gaap": "release",
+   "guidance_direction": "hand",
+   "period_end": "release",
+   "revenue_usd_m": "release"
+  },
+  "status": "ok",
+  "text_sha256": "c6268ea5bc5135a553d41051d74406b54283d1a272062514eb95c28685adc4d2",
+  "values": {
+   "eps_adjusted": 1.99,
+   "eps_gaap": 1.99,
+   "guidance_direction": "maintained",
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 9104.0
+  }
+ },
+ "F-0000037996-26-000155": {
+  "guidance_suggested": "raised",
+  "labeled_at": "2026-12-27T03:59:37.304Z",
+  "note": "",
+  "sources": {
+   "eps_adjusted": "release",
+   "eps_gaap": "sec",
+   "guidance_direction": "hand",
+   "period_end": "sec",
+   "revenue_usd_m": "sec"
+  },
+  "status": "ok",
+  "text_sha256": "add2f87bb970615ce9b745daf87cf153b7d03a974dd3d5e447752623dcacb37b",
+  "values": {
+   "eps_adjusted": 0.42,
+   "eps_gaap": -0.33,
+   "guidance_direction": "raised",
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 48296.0
+  }
+ },
+ "GE-0000040545-26-000047": {
+  "labeled_at": "2026-12-25T06:20:00.000Z",
+  "note": "Corrected by Claude with approval: revenue",
+  "status": "ok",
+  "text_sha256": "0d99b4a3356f6743196d1e168f1918f3861c46db841edba79eae5472bb230504",
+  "values": {
+   "eps_adjusted": 2.02,
+   "eps_gaap": 2.3,
+   "guidance_direction": "raised",
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 13349.0
+  }
+ },
+ "IBM-0000051143-26-000077": {
+  "labeled_at": "2026-12-25T06:20:00.000Z",
+  "note": "Corrected by Claude with approval: eps_adjusted, guidance (judgment call)",
+  "status": "ok",
+  "text_sha256": "20f0908d1849491de9c797c773ddae1fc20349e846de8298312c0b210d110e8b",
+  "values": {
+   "eps_adjusted": 2.93,
+   "eps_gaap": 2.27,
+   "guidance_direction": "raised",
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 17162.0
+  }
+ },
+ "LLY-0000059478-26-000077": {
+  "labeled_at": "2026-12-25T06:20:00.000Z",
+  "note": "Corrected by Claude with approval: period_end, guidance",
+  "status": "ok",
+  "text_sha256": "a270e447349addb9a1b83a531731e388a833add6ec127c2b1655edb4126f3ee1",
+  "values": {
+   "eps_adjusted": 8.38,
+   "eps_gaap": 7.94,
+   "guidance_direction": "mixed",
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 22974.0
+  }
+ },
+ "MA-0001141391-26-000081": {
+  "labeled_at": "2026-12-25T06:20:00.000Z",
+  "note": "Corrected by Claude with approval: period_end, revenue",
+  "status": "ok",
+  "text_sha256": "3da63adab00e3d2a1c563b337f701bc40d9294e8bfcd75dd85a8343c5083f7ee",
+  "values": {
+   "eps_adjusted": 5.04,
+   "eps_gaap": 4.97,
+   "guidance_direction": "none",
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 9277.0
+  }
+ },
+ "META-0001628280-26-066700": {
+  "guidance_suggested": "lowered",
+  "labeled_at": "2026-12-25T19:24:54.950Z",
+  "note": "",
+  "sources": {
+   "eps_adjusted": "release",
+   "eps_gaap": "sec",
+   "guidance_direction": "hand",
+   "period_end": "sec",
+   "revenue_usd_m": "sec"
+  },
+  "status": "ok",
+  "text_sha256": "76171ee2dafdfe736646b161c1c40a3d4505cd09733e7af4298c87b73d642130",
+  "values": {
+   "eps_adjusted": null,
+   "eps_gaap": 3.83,
+   "guidance_direction": "mixed",
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 64601.0
+  }
+ },
+ "MRK-0001104659-26-090045": {
+  "labeled_at": "2026-12-25T06:28:49.453Z",
+  "note": "",
+  "status": "ok",
+  "text_sha256": "6f31725ba8315100ddbd7be5926d9a82a9cdb090bc434985d4735a565329cd02",
+  "values": {
+   "eps_adjusted": -0.13,
+   "eps_gaap": -0.54,
+   "guidance_direction": "mixed",
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 16607.0
+  }
+ },
+ "MSFT-0001193125-26-436122": {
+  "guidance_suggested": "none",
+  "labeled_at": "2026-12-27T03:43:11.638Z",
+  "note": "",
+  "sources": {
+   "eps_adjusted": "release",
+   "eps_gaap": "sec",
+   "guidance_direction": "hand",
+   "period_end": "sec",
+   "revenue_usd_m": "sec"
+  },
+  "status": "ok",
+  "text_sha256": "6a087466e15862368aba1e8311eb5e84e5a6693f052f941664ec654a82df1b3e",
+  "values": {
+   "eps_adjusted": 4.89,
+   "eps_gaap": 4.92,
+   "guidance_direction": "none",
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 92279.0
+  }
+ },
+ "NEE-0000753308-26-000058": {
+  "guidance_suggested": "maintained",
+  "labeled_at": "2026-12-27T04:07:57.731Z",
+  "note": "",
+  "sources": {
+   "eps_adjusted": "release",
+   "eps_gaap": "sec",
+   "guidance_direction": "hand",
+   "period_end": "sec",
+   "revenue_usd_m": "sec"
+  },
+  "status": "ok",
+  "text_sha256": "088a4589e8dd87cce8957d1706f7dc8820681b20f12e5b22fb1d5177f00336ee",
+  "values": {
+   "eps_adjusted": 1.15,
+   "eps_gaap": 1.5,
+   "guidance_direction": "maintained",
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 7534.0
+  }
+ },
+ "NVDA-0001045810-26-000073": {
+  "guidance_blind": "none",
+  "guidance_suggested": "new",
+  "labeled_at": "2026-12-25T19:16:03.015Z",
+  "note": "",
+  "sources": {
+   "eps_adjusted": "release",
+   "eps_gaap": "sec",
+   "guidance_direction": "hand",
+   "period_end": "sec",
+   "revenue_usd_m": "sec"
+  },
+  "status": "ok",
+  "text_sha256": "fa1d722018b33e25061a558d5892ac6ce88dbf1df9a44d479a316ebcf77bcfa8",
+  "values": {
+   "eps_adjusted": 2.22,
+   "eps_gaap": 2.46,
+   "guidance_direction": "new",
+   "period_end": "2026-07-26",
+   "revenue_usd_m": 96221.0
+  }
+ },
+ "SLB-0001193125-26-429435": {
+  "labeled_at": "2026-12-25T06:20:00.000Z",
+  "note": "Corrected by Claude with approval: eps_adjusted, guidance",
+  "status": "ok",
+  "text_sha256": "276ec1093df55d9fdb2c892c64471489bc6b00771de223cf6110722f9df578b4",
+  "values": {
+   "eps_adjusted": 0.64,
+   "eps_gaap": 0.49,
+   "guidance_direction": "maintained",
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 9449.0
+  }
+ },
+ "TJX-0000109198-26-000058": {
+  "labeled_at": "2026-12-25T06:40:01.855Z",
+  "note": "",
+  "status": "ok",
+  "text_sha256": "7336e31bb562574c09d777fd1cac2ad8894c9cc6a3b20b70f286e3eb97e2248f",
+  "values": {
+   "eps_adjusted": 1.34,
+   "eps_gaap": 1.39,
+   "guidance_direction": "lowered",
+   "period_end": "2026-10-31",
+   "revenue_usd_m": 15952.0
+  }
+ },
+ "TSLA-0001628280-26-064366": {
+  "labeled_at": "2026-12-24T06:40:00.000Z",
+  "note": "Marked by Claude: deliveries update",
+  "status": "skip",
+  "text_sha256": "2b346139d759f3e15369658aca97891b1ac6bb81203ed51862f81ef00b893b98",
+  "values": null
+ },
+ "TXN-0000097476-26-000165": {
+  "guidance_suggested": "new",
+  "labeled_at": "2026-12-25T19:06:49.803Z",
+  "note": "",
+  "sources": {
+   "eps_adjusted": "release",
+   "eps_gaap": "sec",
+   "guidance_direction": "hand",
+   "period_end": "sec",
+   "revenue_usd_m": "sec"
+  },
+  "status": "ok",
+  "text_sha256": "d4bf6446af1c27e6700131d49f5bed93ea4fe13f68b44eb5926dd5dfff8c4101",
+  "values": {
+   "eps_adjusted": null,
+   "eps_gaap": 2.62,
+   "guidance_direction": "new",
+   "period_end": "2026-09-30",
+   "revenue_usd_m": 6055.0
+  }
+ },
+ "UPS-0001628280-26-049912": {
+  "labeled_at": "2026-12-25T06:20:00.000Z",
+  "note": "Corrected by Claude with approval: period_end, eps_gaap",
+  "status": "ok",
+  "text_sha256": "af8b7222414c61ae3e2e44e1c95c27e817d9898bf82e8549e903a08a8899b01e",
+  "values": {
+   "eps_adjusted": 1.76,
+   "eps_gaap": 0.71,
+   "guidance_direction": "raised",
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 22800.0
+  }
+ },
+ "WFC-0000072971-26-000288": {
+  "labeled_at": "2026-12-25T06:00:38.767Z",
+  "note": "",
+  "status": "ok",
+  "text_sha256": "1853da824252253acbbcee2c42e1a45d5d6528bc37ab8b2057eddc44daf9dfb4",
+  "values": {
+   "eps_adjusted": null,
+   "eps_gaap": 2.0,
+   "guidance_direction": "none",
+   "period_end": "2026-06-30",
+   "revenue_usd_m": 22622.0
+  }
+ }
+}

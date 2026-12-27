@@ -12,6 +12,23 @@ This plan is a projection over AIfund project memory. It ports
 
 ## Active
 
+### Label filings for the extraction eval
+
+- id: label-filing-eval
+- status: proposed
+- why: The layer 1 harness has 172 real filings and needs about 100 labels.
+- next action: 22 usable labels (15 dev, 7 holdout). 80 more filings are drafted. The
+  steward reviews 37 of them on the hosted page linked in `evals/filings/README.md`: 18
+  dev disputes or close calls, 9 holdout close calls, 10 random blind checks. Then import
+  them, compare the blind answers, and only if those agree accept the other 43 drafts,
+  marked as not reviewed. Accepting them needs a small command that does not exist yet.
+  `bar.json` was set 2026-12-26, before the first run. First Haiku run (prompt v1): all
+  numbers right on 15 dev filings, guidance 12 of 15, then 11 of 15 after the rule that
+  dividends and buybacks are not guidance.
+- related memory:
+  - goal: llm-trading-experiment
+  - episode: build-filing-extraction-eval
+
 ### Deep-research the sell candidates (sell-side funnel)
 
 - id: research-sell-candidates

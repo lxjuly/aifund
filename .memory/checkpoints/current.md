@@ -10,8 +10,8 @@ updated: 2026-12-23
 
 ## Focus
 
-Portfolio decisions both ways: discover buys from a universe, and rate held
-stocks to find sells.
+Layer 1 of the LLM trading experiment: how accurately models read earnings
+releases. See `docs/task-specs/llm-trading-experiment.md`.
 
 ## Progress
 
@@ -19,13 +19,15 @@ stocks to find sells.
 - Added the sell-side rating: `rate_holdings` combines relative weakness with
   absolute concerns (negative momentum, below 200-day average, weak ROE) into
   sell / trim / hold verdicts, with a runnable `scripts/rate_holdings.py`.
-- Suite green at 36 tests. Live run: DIS sell; PFE and INTC trim; rest hold.
+- Suite green at 60 tests. Live run: DIS sell; PFE and INTC trim; rest hold.
 - Captured the NVDA run as a replay fixture; signal parser now fails closed.
 - Sells are sized from the held position instead of cash.
 
 ## Next Action
 
-Pick a thread:
+Label the 172 collected filings (`label-filing-eval`); see `evals/filings/README.md`.
+
+Paused thread:
 - deep-research the sell candidates (sell-side funnel, needs model backend).
 
 Run the sell-rating any time (no key):
