@@ -1,0 +1,11 @@
+# Liquid US large caps, mixed on purpose so release formats vary.
+# AMZN is excluded here and in edgar.py.
+AAPL MSFT NVDA GOOGL META AVGO ORCL CRM ADBE AMD        # technology
+INTC QCOM TXN CSCO IBM NOW MU AMAT NFLX DIS
+JPM BAC WFC GS MS C AXP V MA BLK SCHW PGR               # financials
+JNJ LLY PFE MRK ABBV UNH TMO ABT AMGN GILD BMY CVS      # health care
+WMT COST HD LOW TGT MCD SBUX NKE PG KO PEP PM TJX       # consumer
+TSLA F GM UBER BKNG
+XOM CVX COP SLB NEE DUK SO                              # energy and utilities
+CAT DE HON GE BA LMT RTX UPS FDX UNP                    # industrials
+LIN T VZ TMUS CMCSA PLD AMT                             # materials, telecom, real estate

@@ -226,3 +226,6 @@ node_modules/
 apps/web/dist/
 
 .env.local
+
+# Filing eval: downloaded SEC documents (rebuild with `python -m evals.filings collect`)
+evals/filings/data/documents/

@@ -16,6 +16,7 @@ HARNESS_TESTS = [
     "tests.test_robinhood_quote_source",
     "tests.test_screener",
     "tests.test_rating",
+    "tests.test_filing_evals",
 ]
 
 

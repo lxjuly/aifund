@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Label earnings filings</title>
+<meta name="claude:search" content="A labeling form for company earnings releases. You open each release on SEC's site, enter the quarter end date, revenue, earnings per share and guidance direction, and save. It shows progress through the list and keeps saved answers. An annotation tool or data entry form, in aluminium grey, black and orange.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#0b0b0c,#f1f1f2);--mute:light-dark(#55575c,#a6a8ae);--card:light-dark(#fff,#202125);--line:light-dark(#b9bbc0,#45474d);--hot:#ff4f00;--bad:light-dark(#b01c00,#ff9a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+header{background:#0b0b0c;color:#f1f1f2;padding:20px max(16px,4vw)}
+header>div,main{max-width:760px;margin:auto}
+h1{font-size:clamp(30px,7vw,44px);font-weight:500;line-height:1.05;margin:0}
+#meta{margin:6px 0 16px;color:#b9bbc0}
+.bar{height:6px;background:#3a3b40;margin-top:18px}.bar i{display:block;height:100%;width:0;background:var(--hot)}
+#count{margin:8px 0 0;font-size:14px;color:#b9bbc0}
+main{padding:16px max(16px,4vw) 64px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+a.go,button,select,input{font:inherit;min-height:46px;border-radius:6px;padding:9px 14px}
+a.go{display:inline-flex;align-items:center;background:var(--hot);color:#0b0b0c;font-weight:600;text-decoration:none}
+button{border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;flex:1 1 180px}
+button:disabled{opacity:.5;cursor:default}
+nav.row{margin-bottom:16px;flex-wrap:nowrap}nav select{flex:1 1 0;width:0;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+fieldset{border:0;margin:0 0 12px;padding:16px;background:var(--card);border-radius:8px}
+legend{float:left;width:100%;font-weight:600;font-size:18px;padding:0}legend+*{clear:both}
+fieldset p{margin:2px 0 10px;color:var(--mute);font-size:14px;max-width:68ch}
+fieldset input:not([type=checkbox]):not([type=radio]),#note{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chk{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.chk input,.pick input{width:20px;height:20px;min-height:0;accent-color:var(--hot);margin:0;flex:none}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 12px}
+.echo{display:block;font-size:14px;color:var(--mute);min-height:21px}
+.ev{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--hot);background:var(--bg);font-size:14px;overflow-wrap:anywhere}.ev:empty{display:none}.ev p{color:var(--ink);margin:0 0 6px}.ev p:last-child{margin:0}.ev p.q{color:var(--mute)}
+#nums{margin:0 0 12px;padding:16px;background:var(--card);border-radius:8px}#nums p{margin:0 0 10px;overflow-wrap:anywhere}#nums[hidden],fieldset[hidden]{display:none}
+#msg{min-height:26px;margin:12px 0;font-weight:500}#msg.bad{color:var(--bad)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div>
+  <h1 id="name">Label earnings filings</h1>
+  <p id="meta">Loading saved labels</p>
+  <a class="go" id="open" target="_blank" rel="noopener noreferrer">Open the release on SEC</a>
+  <div class="bar"><i id="fill"></i></div><p id="count"></p>
+</div></header>
+<main>
+  <nav class="row"><button id="prev" type="button">Previous</button><select id="jump" aria-label="Go to filing"></select><button id="next" type="button">Next</button></nav>
+  <form id="form" autocomplete="off">
+    <div id="fields"></div>
+    <div id="nums" hidden><p id="numtext"></p><button id="shownums" type="button">Show these numbers</button></div>
+    <fieldset><legend><label for="note">Note</label></legend><p>Optional. Say what was unclear.</p><input id="note"></fieldset>
+    <p id="msg" role="status"></p>
+    <div class="row"><button class="main" id="save" disabled>Save and next</button><button id="unsure" type="button" disabled>Unsure</button><button id="skip" type="button" disabled>Not an earnings release</button></div>
+  </form>
+  <p>Enter only what the release states. "Unsure" and "Not an earnings release" filings are left out of scoring. You can go back and change a saved label at any time.</p>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const { docs, fields } = JSON.parse($("data").textContent);
+const names = { period_end: "Quarter end date", revenue_usd_m: "Revenue, in $ millions", eps_gaap: "GAAP diluted EPS, in $", eps_adjusted: "Adjusted EPS, in $", guidance_direction: "Guidance direction" };
+const local = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+let labels = {}, at = 0, db = null, ready = false, busy = false, touched = false;
+const doc = () => docs[at];
+
+for (const [key, f] of Object.entries(fields)) {
+  const box = document.createElement("fieldset"), title = document.createElement("legend"), help = document.createElement("p");
+  help.textContent = f.help.replace("Null if", "Tick the box if"); help.id = key + "-help";
+  const ev = document.createElement("div"); ev.className = "ev"; ev.id = key + "-ev";
+  if (f.options) {
+    title.textContent = names[key];
+    const pick = document.createElement("div"); pick.className = "pick";
+    for (const o of f.options) {
+      const l = document.createElement("label"), i = document.createElement("input");
+      l.className = "chk"; i.type = "radio"; i.name = key; i.value = o; i.id = key + "-" + o; l.append(i, o); pick.append(l);
+    }
+    box.append(title, help, ev, pick);
+  } else {
+    const name = document.createElement("label"), i = document.createElement("input"), echo = document.createElement("span"), l = document.createElement("label"), c = document.createElement("input");
+    name.htmlFor = i.id = key; name.textContent = names[key]; title.append(name);
+    i.type = key === "period_end" ? "date" : "text"; if (key === "revenue_usd_m") i.inputMode = "decimal";
+    i.setAttribute("aria-describedby", help.id); echo.className = "echo"; echo.id = key + "-echo";
+    c.type = "checkbox"; c.id = key + "-na"; l.className = "chk"; l.append(c, "Not in this release");
+    box.append(title, help, ev, i, echo, l);
+  }
+  box.id = key + "-box"; $("fields").append(box);
+}
+const number = s => {
+  let t = s.trim().replace(/[$,\s]/g, "").replace(/\u2212/g, "-"); if (/^\(.+\)$/.test(t)) t = "-" + t.slice(1, -1);
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
+};
+function read() {
+  const v = { note: $("note").value };
+  for (const [k, f] of Object.entries(fields)) v[k] = f.options ? document.querySelector(`input[name=${k}]:checked`)?.value ?? "" : $(k + "-na").checked ? null : $(k).value;
+  return v;
+}
+function fill(v) {
+  $("note").value = v?.note ?? "";
+  for (const [k, f] of Object.entries(fields)) {
+    const x = v?.[k];
+    if (f.options) for (const r of document.getElementsByName(k)) r.checked = r.value === x;
+    else { $(k + "-na").checked = x === null; $(k).disabled = x === null; $(k).value = x ?? ""; }
+  }
+  echo();
+}
+function echo() {
+  const n = number($("revenue_usd_m").value);
+  $("revenue_usd_m-echo").textContent = $("revenue_usd_m").value && !Number.isNaN(n) ? `That is $${(n / 1000).toLocaleString("en-US", { maximumFractionDigits: 3 })} billion` : "";
+}
+function evidence(reveal) {
+  const g = doc().draft;
+  for (const k of Object.keys(fields)) {
+    const box = $(k + "-ev"), add = (t, c) => { const p = document.createElement("p"); p.textContent = t; if (c) p.className = c; box.append(p); };
+    box.replaceChildren(); if (!g) continue;
+    const close = g.close?.[k];
+    if (k !== "guidance_direction") add(g.sources[k] === "sec" ? "Filled in from SEC's official data. The release shows the same figure." : "Filled in by Claude from the release. Please check it.");
+    else if (g.blind && !reveal) add("Choose your own answer first. Claude's suggestion appears after you save.");
+    else add(`Claude suggests: ${g.values[k]}. ${g.why}`);
+    if (close && !(k === "guidance_direction" && g.blind && !reveal)) add("Close call: " + close);
+    for (const q of g.quotes[k] ?? []) add("\u201c" + q + "\u201d", "q");
+  }
+}
+// Numbers nobody disputes are folded away, so a review starts with what needs a decision.
+function fold(open) {
+  const g = doc().draft, quiet = !open && g?.review ? Object.keys(fields).filter(k => k !== "guidance_direction" && !g.close?.[k]) : [];
+  for (const k of Object.keys(fields)) $(k + "-box").hidden = quiet.includes(k);
+  $("nums").hidden = !quiet.length;
+  const v = read();
+  $("numtext").textContent = "Already checked: " + quiet.map(k => `${names[k].replace(/, in .*/, "")} ${v[k] === null ? "not in this release" : v[k]}`).join("; ") + ".";
+}
+const inBatch = d => !!d.draft?.review;
+function progress() {
+  const batch = docs.filter(inBatch), left = batch.filter(d => !labels[d.id]).length;
+  const done = docs.filter(d => labels[d.id]).length, good = docs.filter(d => labels[d.id]?.status === "ok").length;
+  $("fill").style.width = 100 * done / docs.length + "%";
+  $("count").textContent = `${done} of ${docs.length} done, ${good} usable${batch.length ? `. Review batch: ${batch.length - left} of ${batch.length}` : ""}`;
+  docs.forEach((d, i) => { const l = labels[d.id]; $("jump").options[i].textContent = `${i + 1}. ${d.ticker}, ${d.filed}${l ? l.status === "ok" ? " (saved)" : ` (${l.status})` : ""}`; });
+}
+function say(text, bad) { $("msg").textContent = text; $("msg").className = bad ? "bad" : ""; }
+function load() {
+  const d = doc(), l = labels[d.id], draft = local.get("draft:" + d.id);
+  touched = !!draft; fill(draft ?? (l ? { ...(l.values ?? {}), note: l.note } : d.draft ? { ...d.draft.values, guidance_direction: "" } : null)); evidence(!!l); fold(false);
+}
+function show(i) {
+  at = Math.max(0, Math.min(docs.length - 1, i)); local.set("at", doc().id);
+  $("name").textContent = doc().ticker; $("meta").textContent = `Filed ${doc().filed}. Filing ${at + 1} of ${docs.length}.`;
+  $("open").href = doc().url; $("jump").selectedIndex = at; $("prev").disabled = at === 0; $("next").disabled = at === docs.length - 1;
+  say(""); load();
+}
+const lock = () => { for (const b of ["save", "unsure", "skip"]) $(b).disabled = !ready || busy; };
+function values() {
+  const raw = read(), out = {};
+  for (const [k, f] of Object.entries(fields)) {
+    if (raw[k] === "") throw [f.options ? k + "-" + f.options[0] : k, `${names[k]} is empty.${f.options ? "" : ' Tick "Not in this release" if it is not stated.'}`];
+    out[k] = f.options || raw[k] === null || k === "period_end" ? raw[k] : number(raw[k]);
+    if (Number.isNaN(out[k])) throw [k, `${names[k]} must be a number.`];
+  }
+  return out;
+}
+async function save(status) {
+  if (!ready || busy) return;
+  let v = null;
+  if (status === "ok") try { v = values(); } catch (e) { fold(true); say(e[1], true); $(e[0])?.focus(); return; }
+  const d = doc(), row = { status, values: v, note: $("note").value.trim(), text_sha256: d.sha, saved_at: new Date().toISOString() };
+  const g = d.draft, before = labels[d.id], first = g?.blind && status === "ok" && !before?.guidance_blind;
+  if (g && v) {
+    row.sources = Object.fromEntries(Object.keys(fields).map(k => [k, k === "guidance_direction" ? "hand" : v[k] === g.values[k] ? g.sources[k] : "hand"]));
+    row.guidance_suggested = g.values.guidance_direction;
+    if (g.blind) row.guidance_blind = before?.guidance_blind ?? v.guidance_direction;
+  }
+  busy = true; lock(); say("Saving");
+  try {
+    await db.doc("labels/" + d.id).set(row);
+    labels[d.id] = row; local.set("draft:" + d.id, null); progress();
+    if (first) {
+      load(); const same = g.values.guidance_direction === v.guidance_direction;
+      say(same ? "Saved. Claude's suggestion was the same. Tap Next to go on." : "Saved your answer. Claude's differs: see Guidance above. Keep yours and tap Next, or change it and save again.");
+      busy = false; lock(); return;
+    }
+    const n = docs.length, open = d => !labels[d.id], k0 = docs.findIndex((_, j) => inBatch(docs[(at + 1 + j) % n]) && open(docs[(at + 1 + j) % n]));
+    if (inBatch(d) && k0 < 0) { load(); say(`Saved ${d.ticker}. This review batch is done. Tell Claude in the chat.`); busy = false; lock(); return; }
+    const k = k0 >= 0 ? k0 : docs.findIndex((_, j) => open(docs[(at + 1 + j) % n]));
+    show(k < 0 ? at : (at + 1 + k) % n); say(k < 0 ? "Saved. Every filing is done." : `Saved ${d.ticker}.`); scrollTo(0, 0);
+  } catch (e) { say("Not saved. Check your connection and try again; your entries are still here.", true); }
+  busy = false; lock();
+}
+docs.forEach(() => $("jump").add(new Option("")));
+$("form").addEventListener("submit", e => { e.preventDefault(); save("ok"); });
+$("form").addEventListener("input", e => {
+  if (e.target.id.endsWith("-na")) { const i = $(e.target.id.slice(0, -3)); i.disabled = e.target.checked; if (i.disabled) i.value = ""; }
+  touched = true; echo(); local.set("draft:" + doc().id, read());
+});
+$("unsure").onclick = () => save("unsure"); $("skip").onclick = () => save("skip");
+$("shownums").onclick = () => { fold(true); $("period_end-box").scrollIntoView({ block: "start" }); };
+$("prev").onclick = () => show(at - 1); $("next").onclick = () => show(at + 1); $("jump").onchange = e => show(e.target.selectedIndex);
+progress(); show(Math.max(0, docs.findIndex(d => d.id === local.get("at"))));
+(async () => {
+  const timer = setTimeout(() => { if (!ready) say("Saved labels are slow to load. Saving is off until they arrive.", true); }, 10000);
+  db = await claude.use("db");
+  if (!db) { clearTimeout(timer); say("This view can't save. Open the page on claude.ai while signed in.", true); return; }
+  db.collection("labels").onSnapshot(snap => {
+    if (snap.metadata?.fromCache && !snap.docs.length) return;
+    const first = !ready; clearTimeout(timer);
+    labels = Object.fromEntries(snap.docs.map(s => [s.id, s.data()])); ready = true; progress(); lock();
+    if (first) {
+      const d0 = docs.findIndex(d => inBatch(d) && !labels[d.id]), k = d0 >= 0 ? d0 : docs.findIndex(d => !labels[d.id]);
+      if (!touched && (labels[doc().id] || (d0 >= 0 && !inBatch(doc())))) show(k < 0 ? 0 : k); else if (!touched) load();
+      say("");
+    }
+  }, () => { clearTimeout(timer); ready = false; lock(); say("Saved labels could not be loaded. Reload the page to try again.", true); });
+})();
+}
+</script>
+</body>
+</html>

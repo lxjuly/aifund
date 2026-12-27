@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label filings</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5d5d0, #3c3c3a); --mute: light-dark(#5f5f5a, #a5a59e);
+    --bg: light-dark(#fff, #1c1c1b); --side: light-dark(#f6f6f3, #252524); --hit: light-dark(#ffe28a, #6b5410); --bad: light-dark(#a32020, #ff9a90); }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) 400px; font: 14px/1.45 system-ui; background: var(--bg); }
+  main { display: flex; flex-direction: column; min-height: 0; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  header b { font-size: 16px; } header .count { color: var(--mute); margin-left: auto; }
+  pre { flex: 1; overflow: auto; margin: 0; padding: 16px; font: 13px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  mark { background: var(--hit); color: inherit; } mark.now { outline: 2px solid currentColor; }
+  form { overflow: auto; padding: 16px; background: var(--side); border-left: 1px solid var(--line); }
+  .f { margin-bottom: 14px; } label { font-weight: 600; } .f p { margin: 2px 0 6px; color: var(--mute); font-size: 12px; }
+  input, select, button { font: inherit; padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: inherit; }
+  .f input, .f select { width: 100%; } button { cursor: pointer; } button.main { font-weight: 600; background: light-dark(#1f1f1e, #ecece8); color: light-dark(#fff, #1c1c1b); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; } #msg { min-height: 1.5em; color: var(--bad); }
+  :focus-visible { outline: 2px solid #3b7dd8; outline-offset: 1px; }
+  @media (max-width: 860px) { body { height: auto; grid-template-columns: 1fr; } pre { max-height: 55vh; } form { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+<main>
+  <header>
+    <button id="prev" type="button">Previous</button><button id="next" type="button">Next</button>
+    <b id="title">Loading</b> <a id="src" target="_blank" rel="noreferrer">SEC original</a>
+    <input id="q" type="search" placeholder="Find in release" aria-label="Find in release">
+    <button type="button" data-q="revenue">revenue</button><button type="button" data-q="diluted">diluted</button>
+    <button type="button" data-q="outlook">outlook</button><button type="button" data-q="guidance">guidance</button>
+    <span id="hits"></span><span class="count" id="count"></span>
+  </header>
+  <pre id="text" tabindex="0"></pre>
+</main>
+<form id="form" autocomplete="off">
+  <div id="fields"></div>
+  <div class="f"><label for="note">Note</label><input id="note"></div>
+  <div id="msg" role="alert"></div>
+  <div class="row"><button class="main">Save and next</button>
+    <button type="button" data-status="unsure">Unsure</button>
+    <button type="button" data-status="skip">Not an earnings release</button></div>
+  <p style="color:var(--mute)">Label only what this text states. Type <b>n/a</b> when a value is not in it. "Unsure" filings are left out of scoring.</p>
+</form>
+<script>
+const $ = id => document.getElementById(id);
+let info, at = 0, text = "", hits = [], hit = 0;
+const doc = () => info.docs[at];
+function find(q, step) {
+  const pre = $("text"); pre.textContent = ""; $("hits").textContent = "";
+  if (!q) { pre.textContent = text; hits = []; return; }
+  const low = text.toLowerCase(), n = q.toLowerCase(); let from = 0, i; hits = [];
+  while ((i = low.indexOf(n, from)) >= 0) {
+    pre.append(text.slice(from, i)); const m = document.createElement("mark");
+    m.textContent = text.slice(i, i + n.length); pre.append(m); hits.push(m); from = i + n.length;
+  }
+  pre.append(text.slice(from)); hit = hits.length ? (step + hits.length) % hits.length : 0;
+  if (hits.length) { hits[hit].classList.add("now"); hits[hit].scrollIntoView({ block: "center" }); }
+  $("hits").textContent = hits.length ? `${hit + 1} of ${hits.length}` : "No matches";
+}
+async function show(i) {
+  at = Math.max(0, Math.min(info.docs.length - 1, i)); const d = doc(), l = d.label;
+  $("title").textContent = `${d.ticker}, filed ${d.filed}`; $("msg").textContent = "";
+  const done = info.docs.filter(x => x.label).length;
+  $("count").textContent = `${at + 1} of ${info.docs.length} · ${done} done` + (l ? ` · saved: ${l.status}` : "");
+  for (const f in info.fields) {
+    const v = l && l.values ? l.values[f] : undefined;
+    $(f).value = v === undefined ? "" : v === null ? "n/a" : v;
+  }
+  $("note").value = l ? l.note : ""; $("q").value = "";
+  const body = await (await fetch("/api/doc/" + encodeURIComponent(d.id))).json();
+  if (doc() !== d) return;
+  text = body.text; $("src").href = body.url; find("", 0); $("text").scrollTop = 0; $("period_end").focus();
+}
+function values() {
+  const out = {};
+  for (const f in info.fields) {
+    const v = $(f).value.trim();
+    if (!v) throw [f, `${f} is empty. Type n/a if the release does not state it.`];
+    if (f === "guidance_direction") out[f] = v;
+    else if (v.toLowerCase() === "n/a") out[f] = null;
+    else if (f === "period_end") out[f] = v;
+    else { const n = Number(v.replace(/[$,]/g, "")); if (!Number.isFinite(n)) throw [f, `${f} must be a number or n/a.`]; out[f] = n; }
+  }
+  return out;
+}
+async function save(status) {
+  let v = null;
+  if (status === "ok") try { v = values(); } catch (e) { $("msg").textContent = e[1]; $(e[0]).focus(); return; }
+  const r = await fetch("/api/label", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: doc().id, status, values: v, note: $("note").value }) });
+  const body = await r.json();
+  if (!r.ok) { $("msg").textContent = body.error; return; }
+  doc().label = body;
+  const n = info.docs.length, k = [...Array(n).keys()].map(j => (at + 1 + j) % n).find(j => !info.docs[j].label);
+  show(k === undefined ? at + 1 : k);
+}
+$("form").onsubmit = e => { e.preventDefault(); save("ok"); };
+$("prev").onclick = () => show(at - 1); $("next").onclick = () => show(at + 1);
+$("q").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); find(e.target.value, hits.length ? hit + (e.shiftKey ? -1 : 1) : 0); } };
+$("q").oninput = e => find(e.target.value, 0);
+document.onclick = e => {
+  const q = e.target.dataset.q, s = e.target.dataset.status;
+  if (q) { const same = $("q").value === q; $("q").value = q; find(q, same ? hit + 1 : 0); } if (s) save(s);
+};
+(async () => {
+  info = await (await fetch("/api/list")).json();
+  for (const f in info.fields) {
+    const box = document.createElement("div"); box.className = "f";
+    const l = document.createElement("label"); l.htmlFor = f; l.textContent = f;
+    const p = document.createElement("p"); p.textContent = info.fields[f]; p.id = f + "-help";
+    const el = document.createElement(f === "guidance_direction" ? "select" : "input"); el.id = f; el.setAttribute("aria-describedby", p.id);
+    if (el.tagName === "SELECT") for (const o of ["", ...info.guidance]) el.add(new Option(o || "Choose", o));
+    box.append(l, p, el); $("fields").append(box);
+  }
+  if (!info.docs.length) { $("title").textContent = "No filings collected yet"; return; }
+  const first = info.docs.findIndex(d => !d.label); show(first < 0 ? 0 : first);
+})();
+</script>
+</html>
