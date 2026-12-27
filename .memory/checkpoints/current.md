@@ -21,11 +21,11 @@ stocks to find sells.
   sell / trim / hold verdicts, with a runnable `scripts/rate_holdings.py`.
 - Suite green at 36 tests. Live run: DIS sell; PFE and INTC trim; rest hold.
 - Captured the NVDA run as a replay fixture; signal parser now fails closed.
+- Sells are sized from the held position instead of cash.
 
 ## Next Action
 
 Pick a thread:
-- size sells from the held position, not cash (`fix-sell-sizing`);
 - deep-research the sell candidates (sell-side funnel, needs model backend).
 
 Run the sell-rating any time (no key):

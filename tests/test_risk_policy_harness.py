@@ -30,6 +30,9 @@ class RiskPolicyHarnessTests(unittest.TestCase):
                 self.assertEqual(result.approved, case["expected_approved"])
                 self.assertEqual(result.normalized_action, case["expected_action"])
 
+                if "expected_notional_usd" in case:
+                    self.assertEqual(result.suggested_notional_usd, case["expected_notional_usd"])
+
                 expected_reason_substring = case.get("expected_reason_substring")
                 if expected_reason_substring:
                     self.assertTrue(

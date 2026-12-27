@@ -19,7 +19,10 @@
     },
     "positions": [],
     "config": {
-      "allowed_symbols": ["NVDA", "SPY"],
+      "allowed_symbols": [
+        "NVDA",
+        "SPY"
+      ],
       "min_confidence": 0.55,
       "max_notional_per_trade_usd": 100.0,
       "max_portfolio_allocation_pct": 0.2,
@@ -48,7 +51,10 @@
     },
     "positions": [],
     "config": {
-      "allowed_symbols": ["NVDA", "SPY"]
+      "allowed_symbols": [
+        "NVDA",
+        "SPY"
+      ]
     },
     "expected_approved": false,
     "expected_action": "buy",
@@ -74,10 +80,242 @@
     },
     "positions": [],
     "config": {
-      "allowed_symbols": ["SPY"]
+      "allowed_symbols": [
+        "SPY"
+      ]
     },
     "expected_approved": false,
     "expected_action": "hold",
     "expected_reason_substring": "Hold signal"
+  },
+  {
+    "name": "sell_without_cash_uses_position_value",
+    "intent": {
+      "symbol": "DIS",
+      "action": "sell",
+      "rating": "SELL",
+      "confidence": 0.8,
+      "thesis": "Exit",
+      "thesis_excerpt": "Exit",
+      "max_notional_usd": null
+    },
+    "account": {
+      "equity": 5000.0,
+      "cash": 0.0,
+      "buying_power": 0.0,
+      "portfolio_value": 5000.0,
+      "pattern_day_trader": false
+    },
+    "positions": [
+      {
+        "symbol": "DIS",
+        "qty": 1.0,
+        "market_value": 80.0,
+        "side": "long"
+      }
+    ],
+    "config": {
+      "allowed_symbols": [
+        "DIS"
+      ],
+      "max_notional_per_trade_usd": 100.0,
+      "max_portfolio_allocation_pct": 0.01
+    },
+    "expected_approved": true,
+    "expected_action": "sell",
+    "expected_notional_usd": 80.0
+  },
+  {
+    "name": "sell_is_capped_by_position_value",
+    "intent": {
+      "symbol": "DIS",
+      "action": "sell",
+      "rating": "SELL",
+      "confidence": 0.8,
+      "thesis": "Exit",
+      "thesis_excerpt": "Exit",
+      "max_notional_usd": null
+    },
+    "account": {
+      "equity": 5000.0,
+      "cash": 5000.0,
+      "buying_power": 5000.0,
+      "portfolio_value": 5000.0,
+      "pattern_day_trader": false
+    },
+    "positions": [
+      {
+        "symbol": "DIS",
+        "qty": 0.2,
+        "market_value": 20.0,
+        "side": "long"
+      },
+      {
+        "symbol": "SPY",
+        "qty": 1.0,
+        "market_value": 600.0,
+        "side": "long"
+      }
+    ],
+    "config": {
+      "allowed_symbols": [
+        "DIS"
+      ],
+      "max_notional_per_trade_usd": 100.0,
+      "max_portfolio_allocation_pct": 0.01
+    },
+    "expected_approved": true,
+    "expected_action": "sell",
+    "expected_notional_usd": 20.0
+  },
+  {
+    "name": "sell_is_capped_by_per_trade_limit",
+    "intent": {
+      "symbol": "DIS",
+      "action": "sell",
+      "rating": "SELL",
+      "confidence": 0.8,
+      "thesis": "Exit",
+      "thesis_excerpt": "Exit",
+      "max_notional_usd": null
+    },
+    "account": {
+      "equity": 5000.0,
+      "cash": 0.0,
+      "buying_power": 0.0,
+      "portfolio_value": 5000.0,
+      "pattern_day_trader": false
+    },
+    "positions": [
+      {
+        "symbol": "DIS",
+        "qty": 5.0,
+        "market_value": 500.0,
+        "side": "long"
+      }
+    ],
+    "config": {
+      "allowed_symbols": [
+        "DIS"
+      ],
+      "max_notional_per_trade_usd": 100.0,
+      "max_portfolio_allocation_pct": 0.01
+    },
+    "expected_approved": true,
+    "expected_action": "sell",
+    "expected_notional_usd": 100.0
+  },
+  {
+    "name": "sell_honors_smaller_requested_notional",
+    "intent": {
+      "symbol": "DIS",
+      "action": "sell",
+      "rating": "SELL",
+      "confidence": 0.8,
+      "thesis": "Exit",
+      "thesis_excerpt": "Exit",
+      "max_notional_usd": 30.0
+    },
+    "account": {
+      "equity": 5000.0,
+      "cash": 0.0,
+      "buying_power": 0.0,
+      "portfolio_value": 5000.0,
+      "pattern_day_trader": false
+    },
+    "positions": [
+      {
+        "symbol": "DIS",
+        "qty": 5.0,
+        "market_value": 500.0,
+        "side": "long"
+      }
+    ],
+    "config": {
+      "allowed_symbols": [
+        "DIS"
+      ],
+      "max_notional_per_trade_usd": 100.0,
+      "max_portfolio_allocation_pct": 0.01
+    },
+    "expected_approved": true,
+    "expected_action": "sell",
+    "expected_notional_usd": 30.0
+  },
+  {
+    "name": "sell_rejects_short_position",
+    "intent": {
+      "symbol": "DIS",
+      "action": "sell",
+      "rating": "SELL",
+      "confidence": 0.8,
+      "thesis": "Exit",
+      "thesis_excerpt": "Exit",
+      "max_notional_usd": null
+    },
+    "account": {
+      "equity": 5000.0,
+      "cash": 5000.0,
+      "buying_power": 5000.0,
+      "portfolio_value": 5000.0,
+      "pattern_day_trader": false
+    },
+    "positions": [
+      {
+        "symbol": "DIS",
+        "qty": 1.0,
+        "market_value": 100.0,
+        "side": "short"
+      }
+    ],
+    "config": {
+      "allowed_symbols": [
+        "DIS"
+      ],
+      "max_notional_per_trade_usd": 100.0,
+      "max_portfolio_allocation_pct": 0.01
+    },
+    "expected_approved": false,
+    "expected_action": "sell",
+    "expected_notional_usd": null,
+    "expected_reason_substring": "existing long position"
+  },
+  {
+    "name": "sell_rejects_position_without_value",
+    "intent": {
+      "symbol": "DIS",
+      "action": "sell",
+      "rating": "SELL",
+      "confidence": 0.8,
+      "thesis": "Exit",
+      "thesis_excerpt": "Exit",
+      "max_notional_usd": null
+    },
+    "account": {
+      "equity": 5000.0,
+      "cash": 5000.0,
+      "buying_power": 5000.0,
+      "portfolio_value": 5000.0,
+      "pattern_day_trader": false
+    },
+    "positions": [
+      {
+        "symbol": "DIS",
+        "qty": 1.0,
+        "market_value": 0.0,
+        "side": "long"
+      }
+    ],
+    "config": {
+      "allowed_symbols": [
+        "DIS"
+      ],
+      "max_notional_per_trade_usd": 100.0,
+      "max_portfolio_allocation_pct": 0.01
+    },
+    "expected_approved": false,
+    "expected_action": "sell",
+    "expected_notional_usd": null,
+    "expected_reason_substring": "no market value"
   }
 ]

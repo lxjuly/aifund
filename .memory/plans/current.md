@@ -12,17 +12,6 @@ This plan is a projection over AIfund project memory. It ports
 
 ## Active
 
-### Size sells from the held position
-
-- id: fix-sell-sizing
-- status: proposed
-- why: `RiskPolicy` caps sells by cash and buying power. With no cash an approved
-  sell places no order; with ample cash it can exceed the position held.
-- next action: Cap sell notional by the position's market value, not cash, and add
-  risk-policy harness cases.
-- related memory:
-  - goal: portfolio-sell-review
-
 ### Deep-research the sell candidates (sell-side funnel)
 
 - id: research-sell-candidates
@@ -100,6 +89,16 @@ This plan is a projection over AIfund project memory. It ports
   - decision: cloudflare-pages-public-site
 
 ## Done
+
+### Size sells from the held position
+
+- id: fix-sell-sizing
+- status: done
+- why: Sells were capped by cash and buying power instead of the position held.
+- related memory:
+  - goal: portfolio-sell-review
+  - decision: size-sells-from-held-position-decision
+  - episode: size-sells-from-held-position
 
 ### Capture the NVDA run into replay fixtures
 

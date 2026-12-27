@@ -42,6 +42,12 @@ class RiskPolicy:
         reasons: list[str] = []
         symbol = intent.symbol.upper()
         normalized_action = intent.action
+        existing_positions = list(existing_positions)
+        held_positions = [
+            position
+            for position in existing_positions
+            if position.symbol.upper() == symbol and position.side == "long" and position.qty > 0
+        ]
 
         if self.config.allowed_symbols and symbol not in self.config.allowed_symbols:
             reasons.append(f"{symbol} is not in the allowlist.")
@@ -51,13 +57,8 @@ class RiskPolicy:
                 f"Confidence {intent.confidence:.2f} is below the minimum {self.config.min_confidence:.2f}."
             )
 
-        if normalized_action == "sell" and not self.config.allow_short:
-            has_position = any(
-                position.symbol.upper() == symbol and position.qty > 0
-                for position in existing_positions
-            )
-            if not has_position:
-                reasons.append("Sell signals are only allowed to reduce an existing long position.")
+        if normalized_action == "sell" and not self.config.allow_short and not held_positions:
+            reasons.append("Sell signals are only allowed to reduce an existing long position.")
 
         if (
             self.config.block_pattern_day_trader
@@ -73,14 +74,24 @@ class RiskPolicy:
 
         current_exposure = sum(max(position.market_value, 0.0) for position in existing_positions)
         portfolio_value = account.portfolio_value or account.equity
-        max_trade_notional = min(
-            self.config.max_notional_per_trade_usd,
-            account.buying_power,
-            account.cash,
-            portfolio_value * self.config.max_portfolio_allocation_pct,
-        )
+        if normalized_action == "sell" and held_positions:
+            # Reducing a position needs no cash; it is bounded by what is held.
+            max_trade_notional = min(
+                self.config.max_notional_per_trade_usd,
+                sum(max(position.market_value, 0.0) for position in held_positions),
+            )
+        else:
+            max_trade_notional = min(
+                self.config.max_notional_per_trade_usd,
+                account.buying_power,
+                account.cash,
+                portfolio_value * self.config.max_portfolio_allocation_pct,
+            )
         requested_notional = intent.max_notional_usd or max_trade_notional
         suggested_notional = min(requested_notional, max_trade_notional)
+
+        if normalized_action == "sell" and held_positions and suggested_notional <= 0:
+            reasons.append("The held position has no market value to sell.")
 
         if normalized_action == "buy":
             if suggested_notional <= 0:
