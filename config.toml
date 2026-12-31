@@ -1,0 +1,2 @@
+tickers = ["AAPL", "NVDA", "KO", "GE", "SPY"]
+backfill_start = 2015-01-01

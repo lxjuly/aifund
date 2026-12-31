@@ -1,0 +1,19 @@
+[project]
+name = "llm-trading"
+version = "0.1.0"
+description = "Point-in-time daily market data for an LLM trading platform"
+requires-python = ">=3.12"
+dependencies = ["duckdb", "httpx", "pyarrow"]
+
+[project.scripts]
+llm-trading = "llm_trading.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
