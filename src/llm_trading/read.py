@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 import duckdb
 import pyarrow as pa
 
+from .known_actions import SPINOFFS
 from .landing import DEFAULT_DATA_DIR, landed_files
 
 NEW_YORK = ZoneInfo("America/New_York")
@@ -30,7 +31,9 @@ WITH versions AS (
         END AS known_at
     FROM versions
 ), known AS (
-    SELECT * FROM timed
+    SELECT *,
+        list_contains($spinoffs::DATE[], date) AND (splitFactor <> 1 OR divCash <> 0) AS is_spinoff
+    FROM timed
     WHERE known_at <= $as_of AND date <= $as_of_date
     QUALIFY row_number() OVER (PARTITION BY date ORDER BY retrieved_at DESC, run_id DESC) = 1
 )
@@ -38,15 +41,22 @@ WITH versions AS (
 
 # An action on ex-date D scales every bar before D. A dividend on a split's ex-date
 # is taken to be per new (post-split) share.
-_DATA = _KNOWN + """
+_FACTORS = _KNOWN + """
 , factors AS (
     SELECT *,
-        coalesce(1 / splitFactor - divCash / lag(close) OVER (ORDER BY date), 1) AS price_factor
+        lag(close) OVER (ORDER BY date) AS prior_close,
+        coalesce(1 / splitFactor - divCash / prior_close, 1) AS price_factor,
+        -- A spin-off leaves the share count alone, even when the vendor codes it as a split.
+        CASE WHEN is_spinoff THEN 1 ELSE splitFactor END AS share_factor
     FROM known
-), cumulative AS (
+)
+"""
+
+_DATA = _FACTORS + """
+, cumulative AS (
     SELECT *,
         coalesce(product(price_factor) OVER later, 1) AS price_adj,
-        coalesce(product(splitFactor) OVER later, 1) AS volume_adj
+        coalesce(product(share_factor) OVER later, 1) AS volume_adj
     FROM factors
     WINDOW later AS (ORDER BY date ROWS BETWEEN 1 FOLLOWING AND UNBOUNDED FOLLOWING)
 )
@@ -58,11 +68,17 @@ SELECT ticker, date, open, high, low, close, volume,
 FROM cumulative ORDER BY date
 """
 
-_ACTIONS = _KNOWN + """
+# A spin-off's value is the cash equivalent per share, however the vendor coded it.
+_ACTIONS = _FACTORS + """
 , actions AS (
-    SELECT *, 'split' AS action_type, splitFactor AS value FROM known WHERE splitFactor <> 1
+    SELECT *, 'split' AS action_type, splitFactor AS value
+    FROM factors WHERE splitFactor <> 1 AND NOT is_spinoff
     UNION ALL
-    SELECT *, 'dividend' AS action_type, divCash AS value FROM known WHERE divCash <> 0
+    SELECT *, 'dividend' AS action_type, divCash AS value
+    FROM factors WHERE divCash <> 0 AND NOT is_spinoff
+    UNION ALL
+    SELECT *, 'spinoff' AS action_type, prior_close * (1 - price_factor) AS value
+    FROM factors WHERE is_spinoff
 )
 SELECT ticker, date AS ex_date, action_type, value,
     known_at, known_at < retrieved_at AS known_at_assumed, retrieved_at, source
@@ -94,6 +110,7 @@ def _query(sql: str, ticker: str, as_of, mode: Mode, data_dir: Path | None) -> p
             params={
                 "files": [str(f) for f in files],
                 "mode": mode,
+                "spinoffs": list(SPINOFFS.get(ticker, {})),
                 "as_of": moment.astimezone(UTC),
                 "as_of_date": moment.astimezone(NEW_YORK).date(),
             },
@@ -110,7 +127,8 @@ def get_data(
              New York time on its trading day. Later versions still count from
              their real retrieval. Rows relying on this have known_at_assumed = true.
 
-    adj_* columns use only the splits and dividends known and effective by `as_of`.
+    adj_* columns use only the splits, dividends and spin-offs known and effective by
+    `as_of`. Spin-offs adjust prices but not volume.
     Returns no rows if nothing was known yet. A result is final only once `as_of`
     has passed: a later fetch today can still change today's answer.
     """
@@ -120,5 +138,17 @@ def get_data(
 def get_actions(
     ticker: str, as_of: str | date | datetime, mode: Mode = "strict", data_dir: Path | None = None
 ) -> pa.Table:
-    """Splits and dividends as known at `as_of`, derived from the landed bars."""
+    """Splits, dividends and spin-offs as known at `as_of`, derived from the landed bars.
+
+    `value` is new shares per old share for a split, and dollars per share for a
+    dividend or spin-off. It is null for a spin-off on the first bar known.
+    Spin-offs are recognised only if listed in known_actions.py.
+    """
     return _query(_ACTIONS, ticker, as_of, mode, data_dir)
+
+
+def get_vendor_bars(
+    ticker: str, as_of: str | date | datetime, mode: Mode = "strict", data_dir: Path | None = None
+) -> pa.Table:
+    """Bars as the vendor sent them. Its adjusted fields include later actions: for checks only."""
+    return _query(_KNOWN + "SELECT * FROM known ORDER BY date", ticker, as_of, mode, data_dir)

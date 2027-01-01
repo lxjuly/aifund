@@ -7,6 +7,7 @@ from pathlib import Path
 
 import httpx
 
+from .checks import check_data
 from .fetch import fetch_ticker, make_client, start_date
 from .landing import DEFAULT_DATA_DIR
 from .read import get_data
@@ -45,6 +46,16 @@ def show(args) -> int:
     return 0
 
 
+def check(args) -> int:
+    config = tomllib.loads(args.config.read_text())
+    problems = check_data(config["tickers"], args.data_dir)
+    for ticker, found in problems.items():
+        print(f"{ticker}: {f'{len(found)} problems' if found else 'ok'}")
+        for problem in found:
+            print(f"  {problem}")
+    return int(any(problems.values()))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="llm-trading")
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
@@ -54,6 +65,10 @@ def main() -> int:
     p.add_argument("--config", type=Path, default=DEFAULT_DATA_DIR.parent / "config.toml")
     p.add_argument("--full", action="store_true", help="refetch from backfill_start")
     p.set_defaults(run=fetch)
+
+    p = commands.add_parser("check", help="check the landed data, offline")
+    p.add_argument("--config", type=Path, default=DEFAULT_DATA_DIR.parent / "config.toml")
+    p.set_defaults(run=check)
 
     p = commands.add_parser("show", help="print bars as known at a date")
     p.add_argument("ticker")

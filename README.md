@@ -5,6 +5,7 @@ Daily prices, splits and dividends that can be read back as they were known on a
     uv sync
     export TIINGO_API_TOKEN=...
     uv run llm-trading fetch          # first run backfills, later runs refetch the last 30 days
+    uv run llm-trading check          # offline checks on the landed data
     uv run llm-trading show AAPL 2024-06-03 --mode assumed
     uv run pytest
 
@@ -24,11 +25,13 @@ Tickers and the backfill start are in `config.toml`. Run `fetch` after 20:30 New
   trading day, and is flagged `known_at_assumed`. Backfilled values may include corrections the
   vendor made before we first fetched them.
 - A plain date means the end of that day in New York. Trade on it at the next open.
-- `adj_*` columns use only the splits and dividends known and effective by then. The vendor's own
+- `adj_*` columns use only the splits, dividends and spin-offs known and effective by then. The vendor's own
   adjusted prices are landed but not used, because they include later actions.
 
 ## Limits
 
+- Tiingo reports spin-offs as splits or dividends. They are recognised only if listed in
+  `known_actions.py`; `check` flags odd split ratios, but not a spin-off coded as a dividend.
 - Dividends become known on their ex-date, not when they were announced.
 - A bar that the vendor deletes outright stays visible. Changed values are handled.
 - Tiingo's free tier is for personal, internal use. `data/` is not committed.
