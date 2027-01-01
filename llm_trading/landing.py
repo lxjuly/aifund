@@ -9,7 +9,8 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+# Outside the repo: vendor data must not reach git or a synced folder.
+DEFAULT_DATA_DIR = Path.home() / ".local" / "aifund"
 SOURCE = "tiingo"
 
 _PRICES = ["open", "high", "low", "close", "volume"]

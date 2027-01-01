@@ -12,6 +12,8 @@ from .fetch import fetch_ticker, make_client, start_date
 from .landing import DEFAULT_DATA_DIR
 from .read import get_data
 
+DEFAULT_CONFIG = Path(__file__).with_name("config.toml")
+
 
 def fetch(args) -> int:
     token = os.environ.get("TIINGO_API_TOKEN")
@@ -62,12 +64,12 @@ def main() -> int:
     commands = parser.add_subparsers(required=True)
 
     p = commands.add_parser("fetch", help="land new bars for every configured ticker")
-    p.add_argument("--config", type=Path, default=DEFAULT_DATA_DIR.parent / "config.toml")
+    p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     p.add_argument("--full", action="store_true", help="refetch from backfill_start")
     p.set_defaults(run=fetch)
 
     p = commands.add_parser("check", help="check the landed data, offline")
-    p.add_argument("--config", type=Path, default=DEFAULT_DATA_DIR.parent / "config.toml")
+    p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     p.set_defaults(run=check)
 
     p = commands.add_parser("show", help="print bars as known at a date")

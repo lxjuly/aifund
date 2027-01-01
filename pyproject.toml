@@ -7,10 +7,12 @@ name = "tradingagents"
 version = "0.2.3"
 description = "TradingAgents: Multi-Agents LLM Financial Trading Framework"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
     "langchain-core>=0.3.81",
     "backtrader>=1.9.78.123",
+    "duckdb",
+    "httpx",
     "langchain-anthropic>=0.3.15",
     "langchain-experimental>=0.3.4",
     "langchain-google-genai>=4.0.0",
@@ -18,6 +20,7 @@ dependencies = [
     "langgraph>=0.4.8",
     "pandas>=2.3.0",
     "parsel>=1.10.0",
+    "pyarrow",
     "pytz>=2025.2",
     "questionary>=2.1.0",
     "rank-bm25>=0.2.2",
@@ -34,9 +37,19 @@ dependencies = [
 
 [project.scripts]
 tradingagents = "cli.main:app"
+llm-trading = "llm_trading.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
 
 [tool.setuptools.packages.find]
-include = ["tradingagents*", "cli*"]
+include = ["tradingagents*", "cli*", "llm_trading*"]
 
 [tool.setuptools.package-data]
 cli = ["static/*"]
+llm_trading = ["config.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Keeps tests/llm_trading from shadowing the llm_trading package.
+addopts = "--import-mode=importlib"
