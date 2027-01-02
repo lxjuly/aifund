@@ -16,8 +16,8 @@ The structure follows *Machine Learning for Algorithmic Trading*. The design is 
 
 - Strategies are first tested on the nine original sector ETFs, because the stored
   stocks were picked knowing they did well.
-- The confidence rule in [[block-trades-without-confidence]] will apply only to the
-  LLM strategy. The code still applies it to every trade until the risk step is built.
+- The confidence rule in [[block-trades-without-confidence]] applies only to
+  the LLM strategy. The pipeline's own risk check asks for no confidence.
 
 ## Consequences
 
