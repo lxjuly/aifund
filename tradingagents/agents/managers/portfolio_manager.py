@@ -42,8 +42,9 @@ def create_portfolio_manager(llm, memory):
 
 **Required Output Structure:**
 1. **Rating**: State one of Buy / Overweight / Hold / Underweight / Sell.
-2. **Executive Summary**: A concise action plan covering entry strategy, position sizing, key risk levels, and time horizon.
-3. **Investment Thesis**: Detailed reasoning anchored in the analysts' debate and past reflections.
+2. **Confidence**: One decimal number from 0 to 1 for how confident you are in the rating, where 0 is none and 1 is certain. Write only the number on this line, with no words or percent sign. Use the evidence honestly: lower it when the analysts disagree or key data is missing.
+3. **Executive Summary**: A concise action plan covering entry strategy, position sizing, key risk levels, and time horizon.
+4. **Investment Thesis**: Detailed reasoning anchored in the analysts' debate and past reflections.
 
 ---
 

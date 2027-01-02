@@ -13,6 +13,7 @@ HARNESS_TESTS = [
     "tests.test_runner_harness",
     "tests.test_replay_harness",
     "tests.test_replay_capture_script",
+    "tests.test_portfolio_manager_prompt",
     "tests.test_robinhood_quote_source",
     "tests.test_screener",
     "tests.test_rating",

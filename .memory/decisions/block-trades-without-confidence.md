@@ -16,6 +16,9 @@ guessed in favor of trading, which conflicts with [[signal-parser-fails-closed]]
 
 ## Consequences
 
-- The portfolio manager prompt does not ask for a confidence yet, so its decisions
-  are normally blocked until it does. The captured NVDA run (2026-06-17) is one.
+- The portfolio manager prompt asks for a confidence from 0 to 1 after the rating.
+  Decisions captured before that, such as NVDA (2026-06-17), state none and are
+  blocked.
+- The number is the model's own estimate and has not been checked against results,
+  so the minimum is only a rough filter.
 - A bare number above 1, such as "Confidence: 70", counts as unreadable.
