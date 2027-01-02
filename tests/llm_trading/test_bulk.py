@@ -76,13 +76,14 @@ def test_lookback_keeps_the_newest_bars_with_the_same_adjustment(landed):
         assert recent.loc[ticker].equals(everything.loc[ticker].iloc[-5:])
 
 
-def test_changing_a_result_does_not_change_the_next_one(landed):
+@pytest.mark.parametrize("lookback", [None, 5])
+def test_changing_a_result_does_not_change_the_next_one(landed, lookback):
     data_dir, days = landed
     reader = BulkReader(["AAA"], "assumed", data_dir)
-    first = reader.read(["AAA"], days[-1])
+    first = reader.read(["AAA"], days[-1], lookback)
     expected = first.copy()
     first.loc[:, "close"] = 0.0
-    assert reader.read(["AAA"], days[-1]).equals(expected)
+    assert reader.read(["AAA"], days[-1], lookback).equals(expected)
 
 
 def test_refuses_what_it_cannot_answer(landed):
