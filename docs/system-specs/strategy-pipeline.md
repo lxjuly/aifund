@@ -1,6 +1,7 @@
 # Strategy Pipeline
 
-Status: draft for review. Nothing here is built yet.
+Status: accepted direction. Step 0 of the build order is done; the pipeline itself is
+not built yet.
 
 ## Goal
 
@@ -138,7 +139,7 @@ where it is.
 | `AccountSnapshot`, `PositionSnapshot` | Reuse |
 | `OrderRequest` | Add a share quantity and a client order id. Dollar amounts cannot guarantee a full exit, and the id stops a retry from ordering twice |
 | `RiskPolicy` | Keep the limits, and add a check on the whole order list |
-| Confidence check, `SignalParser` | Move behind the LLM plugin |
+| Confidence check, `SignalParser` | Move behind the LLM plugin in step 3 |
 | `TradingAgentRunner` | Keep until the LLM plugin replaces it |
 | `AlpacaBroker` | Put behind the broker interface; stays optional |
 
@@ -149,7 +150,8 @@ Three problems to fix along the way:
   a $300 cap. Orders must be checked in sequence against the projected account.
 - **Every non-LLM trade would be blocked.** A buy or sell without a confidence is
   rejected. That is right for the LLM, but momentum has no confidence to state. The
-  rule stays fully in force inside the LLM plugin.
+  rule will apply only to the LLM strategy, where it stays fully in force. Until the
+  risk step (3) is built, the code keeps blocking every trade without a confidence.
 - **Limits need profiles.** The defaults ($100 per trade, 10% per position, 30%
   total) suit first paper trades but would stop a backtest from ever being
   invested. Use named `research` and `paper` profiles, and record which one ran.
@@ -204,12 +206,12 @@ holds the top 3 equally weighted, and rebalances monthly.
 `DEFAULT_UNIVERSE`, were picked knowing which companies did well. Momentum on a
 list containing NVDA would look brilliant and prove nothing.
 
-Use the nine original sector ETFs instead: XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV
+The test universe is the nine original sector ETFs instead: XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV
 and XLY, with SPY as the benchmark. They all traded for the whole period, so there
 is little hindsight in the choice. Nine assets cannot prove that momentum works,
 but they can prove that the pipeline does. One known data trap: XLF paid out XLRE
-shares with an ex-date of 2016-09-19. Check how the store codes it and record it in
-`known_actions.py`.
+shares with an ex-date of 2016-09-19. Tiingo codes it as a $4.44 cash dividend, so it
+is recorded as a spin-off in `known_actions.py`.
 
 The engine is accepted when all of these hold:
 
@@ -248,7 +250,7 @@ tradingagents/           LLM agents; only strategies/llm.py imports the graph
 
 | Step | Delivers | Done when |
 |---|---|---|
-| 0 | Price store branches merged to `main`; sector ETFs fetched | `check` passes for all tickers |
+| 0 (done) | Price store branches merged to `main`; sector ETFs fetched | `check` passes for all tickers |
 | 1 | Interface, bulk reader, momentum feature | Bulk reader matches `get_data`; look-ahead test passes |
 | 2 | Simulated broker, daily loop, costs, actions | Checks 1, 3 and 5 pass |
 | 3 | Order-list risk checks and profiles | The $500 against $300 case is stopped |
@@ -261,14 +263,16 @@ Steps 1 to 4 are the core. Broad stock selection with ML also needs a list of pa
 index members that includes delisted companies, and a source for their prices. That
 is a separate data decision before step 6 uses individual stocks.
 
-## Open decisions
+## Decisions
 
-1. **Test universe:** nine sector ETFs (recommended), or the current stocks for
-   plumbing only.
-2. **Confidence rule:** move it into the LLM plugin, where it still blocks
-   (recommended), or require every strategy to state a confidence.
-3. **Price store branches:** merge both to `main` before step 1 (recommended), or
-   build on top of the unmerged branches.
+Settled on 2027-01-01:
+
+1. **Test universe:** the nine original sector ETFs.
+2. **Confidence rule:** applies only to the LLM strategy, once step 3 moves it there.
+3. **Price store branches:** merged to `main` before step 1.
+
+Still open: the source for past index members and delisted prices, needed before
+step 6 uses individual stocks.
 
 ## Sources
 
