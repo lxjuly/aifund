@@ -1,7 +1,7 @@
 # Strategy Pipeline
 
-Status: accepted direction. Steps 0 to 3 of the build order are done. The
-backtester runs with risk checks, but there is no evaluation report yet.
+Status: accepted direction. Steps 0 to 4 of the build order are done, which is
+the core: a strategy can be backtested, evaluated and recorded. There is no paper run yet.
 
 ## Goal
 
@@ -201,20 +201,27 @@ close, so an overnight split cannot produce a wrong-sized order.
 
 ## Evaluation
 
-- **Portfolio:** annual return, volatility, Sharpe, Sortino, maximum drawdown,
-  turnover, total costs, time invested, and all of these against a benchmark.
-- **Signals:** rank correlation between scores and later returns (information
-  coefficient), returns by score group, and how fast the signal fades.
-- **Honesty:** results by year, at each slippage level, and with a confidence range
-  on Sharpe. Every run is logged, including failed ideas, because the best of 50
-  tries looks good by luck. Keep the last two years as a holdout and look once per
-  strategy.
+`uv run aifund backtest momentum` runs a strategy, prints a report and saves the run.
+`uv run aifund runs` lists what is saved.
 
-Start with a small metrics module. `alphalens-reloaded` and `pyfolio-reloaded` can
-be added for charts once checked against our Python and pandas versions.
+- **Portfolio:** annual return, volatility, Sharpe, Sortino, worst fall, turnover, costs
+  and time invested, next to SPY and to holding the whole universe equally. All are
+  measured from the strategy's first decision, so waiting for history does not count
+  against it.
+- **Signals:** rank correlation between scores and the returns after 21, 63 and 126 days,
+  and the average return of low, middle and high scores. Returns start at the next open.
+- **Honesty:** results by year and at 0, 5, 10 and 20 bps, a 95% range for Sharpe and for
+  its difference from SPY, a comparison with 100 portfolios picked at random, and the
+  number of earlier tries on record.
 
-Each run saves its settings, git commit, data mode, latest retrieval time, orders,
-fills, equity and metrics to `~/.local/aifund/runs/<run-id>/`.
+**The holdout is 2025 and later.** The command refuses that period unless asked with
+`--holdout`, and then allows it once per strategy name. This guards against habit, not
+intent: calling the Python functions directly, or changing a setting that is part of the
+name, gets around it.
+
+Each run is saved in `~/.local/aifund/runs/<run-id>/` with its settings, git commit, data
+mode, latest retrieval time, decisions, risk changes, orders, fills, equity, metrics and
+report. Runs are never overwritten.
 
 ## Proving it with 12-month momentum
 
@@ -247,7 +254,9 @@ The engine is accepted when all of these hold:
    orders as the backtest.
 
 Momentum itself should look unremarkable. A very high Sharpe is a bug to find, not
-a result to celebrate.
+a result to celebrate. It does look unremarkable: from 2016 to 2024 it returned 13.1% a
+year against 15.2% for SPY, beat about half of the random portfolios, and its scores did
+not predict returns.
 
 ## Layout
 
@@ -261,7 +270,7 @@ aifund/
   brokers/               interface, simulated broker, later external ones
   backtest/              clock and daily loop
   evaluation/            metrics and run records
-  cli.py                 aifund stop | resume | status, later backtest | paper | report
+  cli.py                 aifund backtest | runs | stop | resume | status, later paper
 tradingagents/           LLM agents; only strategies/llm.py imports the graph
 ```
 
@@ -273,7 +282,7 @@ tradingagents/           LLM agents; only strategies/llm.py imports the graph
 | 1 (done) | Interface, bulk reader, momentum feature | Bulk reader matches `get_data`; look-ahead test passes |
 | 2 (done) | Simulated broker, daily loop, costs, actions | Checks 1, 3 and 5 pass |
 | 3 (done) | Order-list risk checks, profiles, kill switch | The $500 against $300 case is stopped |
-| 4 | Metrics, run records, momentum report | Checks 2 and 4 pass on the full engine |
+| 4 (done) | Metrics, run records, momentum report | Checks 2 and 4 pass on the full engine |
 | 5 | Daily local paper run | Check 6 passes; running twice orders once |
 | 6 | First ML strategy | Compared with momentum after costs, on the holdout |
 | 7 | LLM plugin, external paper broker | LLM and momentum run side by side on paper |
