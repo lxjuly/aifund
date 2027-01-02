@@ -23,6 +23,7 @@ from .alpha_vantage import (
     get_global_news as get_alpha_vantage_global_news,
 )
 from .alpha_vantage_common import AlphaVantageRateLimitError
+from .tiingo import get_indicator as get_tiingo_indicator, get_stock as get_tiingo_stock
 
 # Configuration and routing logic
 from .config import get_config
@@ -61,9 +62,13 @@ TOOLS_CATEGORIES = {
 }
 
 VENDOR_LIST = [
+    "tiingo",
     "yfinance",
     "alpha_vantage",
 ]
+
+# Vendors that can answer as of a past date, and so take an `as_of` argument.
+POINT_IN_TIME_VENDORS = {"tiingo"}
 
 # Mapping of methods to their vendor-specific implementations
 VENDOR_METHODS = {
@@ -71,11 +76,13 @@ VENDOR_METHODS = {
     "get_stock_data": {
         "alpha_vantage": get_alpha_vantage_stock,
         "yfinance": get_YFin_data_online,
+        "tiingo": get_tiingo_stock,
     },
     # technical_indicators
     "get_indicators": {
         "alpha_vantage": get_alpha_vantage_indicator,
         "yfinance": get_stock_stats_indicators_window,
+        "tiingo": get_tiingo_indicator,
     },
     # fundamental_data
     "get_fundamentals": {
@@ -131,8 +138,11 @@ def get_vendor(category: str, method: str = None) -> str:
     # Fall back to category-level configuration
     return config.get("data_vendors", {}).get(category, "default")
 
-def route_to_vendor(method: str, *args, **kwargs):
-    """Route method calls to appropriate vendor implementation with fallback support."""
+def route_to_vendor(method: str, *args, as_of: str = None, **kwargs):
+    """Route method calls to appropriate vendor implementation with fallback support.
+
+    `as_of` is the trade date. Only point-in-time vendors can use it.
+    """
     category = get_category_for_method(method)
     vendor_config = get_vendor(category, method)
     primary_vendors = [v.strip() for v in vendor_config.split(',')]
@@ -154,8 +164,9 @@ def route_to_vendor(method: str, *args, **kwargs):
         vendor_impl = VENDOR_METHODS[method][vendor]
         impl_func = vendor_impl[0] if isinstance(vendor_impl, list) else vendor_impl
 
+        extra = {"as_of": as_of} if vendor in POINT_IN_TIME_VENDORS else {}
         try:
-            return impl_func(*args, **kwargs)
+            return impl_func(*args, **kwargs, **extra)
         except AlphaVantageRateLimitError:
             continue  # Only rate limits trigger fallback
 

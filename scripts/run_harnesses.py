@@ -8,6 +8,7 @@ from pathlib import Path
 
 HARNESS_TESTS = [
     "tests.test_execution_config",
+    "tests.test_tiingo_prices",
     "tests.test_signal_parser_harness",
     "tests.test_risk_policy_harness",
     "tests.test_runner_harness",

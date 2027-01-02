@@ -19,6 +19,7 @@ from tradingagents.agents.utils.agent_states import (
     RiskDebateState,
 )
 from tradingagents.dataflows.config import set_config
+from tradingagents.dataflows.tiingo import PriceDataError
 
 # Import the new abstract tool methods from agent_utils
 from tradingagents.agents.utils.agent_utils import (
@@ -39,6 +40,13 @@ from .propagation import Propagator
 from .reflection import Reflector
 from .signal_processing import SignalProcessor
 from tradingagents.execution.signal_parser import SignalParser
+
+
+def _price_tool_error(error: Exception) -> str:
+    """Let the model retry ordinary tool errors, but end the run if there are no usable prices."""
+    if isinstance(error, PriceDataError):
+        raise error
+    return f"Error: {error!r}\n Please fix your mistakes."
 
 
 class TradingAgentsGraph:
@@ -164,7 +172,8 @@ class TradingAgentsGraph:
                     get_stock_data,
                     # Technical indicators
                     get_indicators,
-                ]
+                ],
+                handle_tool_errors=_price_tool_error,
             ),
             "social": ToolNode(
                 [

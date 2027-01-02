@@ -18,5 +18,4 @@ its history, as the `llm_trading/` package.
 
 ## Next
 
-Offer Tiingo as a price vendor in `tradingagents/dataflows/`. Until then research
-still uses yfinance; see [[yfinance-data-adequate]].
+Done: [[research-prices-point-in-time]].

@@ -54,7 +54,9 @@ def get_stock_stats_indicators_window(
         str, "The current trading date you are trading on, YYYY-mm-dd"
     ],
     look_back_days: Annotated[int, "how many days to look back"],
+    load=load_ohlcv,
 ) -> str:
+    """`load(symbol, curr_date)` supplies the bars, so other vendors can reuse this."""
 
     best_ind_params = {
         # Moving Averages
@@ -140,7 +142,7 @@ def get_stock_stats_indicators_window(
 
     # Optimized: Get stock data once and calculate indicators for all dates
     try:
-        indicator_data = _get_stock_stats_bulk(symbol, indicator, curr_date)
+        indicator_data = _get_stock_stats_bulk(symbol, indicator, curr_date, load)
         
         # Generate the date range we need
         current_dt = curr_date_dt
@@ -164,6 +166,8 @@ def get_stock_stats_indicators_window(
             ind_string += f"{date_str}: {value}\n"
         
     except Exception as e:
+        if load is not load_ohlcv:
+            raise  # The fallback below would silently switch to Yahoo's prices.
         print(f"Error getting bulk stockstats data: {e}")
         # Fallback to original implementation if bulk method fails
         ind_string = ""
@@ -188,7 +192,8 @@ def get_stock_stats_indicators_window(
 def _get_stock_stats_bulk(
     symbol: Annotated[str, "ticker symbol of the company"],
     indicator: Annotated[str, "technical indicator to calculate"],
-    curr_date: Annotated[str, "current date for reference"]
+    curr_date: Annotated[str, "current date for reference"],
+    load=load_ohlcv,
 ) -> dict:
     """
     Optimized bulk calculation of stock stats indicators.
@@ -197,7 +202,7 @@ def _get_stock_stats_bulk(
     """
     from stockstats import wrap
 
-    data = load_ohlcv(symbol, curr_date)
+    data = load(symbol, curr_date)
     df = wrap(data)
     df["Date"] = df["Date"].dt.strftime("%Y-%m-%d")
     

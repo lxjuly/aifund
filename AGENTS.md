@@ -27,7 +27,9 @@ Operate autonomously by default.
 - Keep `TradingAgents` as the decision engine.
 - Keep execution, broker access, and risk controls separate from the debate graph.
 - Prefer small, reviewable changes.
-- Default to Yahoo/yfinance for research unless a task explicitly upgrades the data source.
+- Research agents read prices from the local Tiingo store as of the trade date. Yahoo is used for a
+  ticker that is not stored only when the trade date is current. Other research data, and the
+  screener and holdings rating, default to Yahoo/yfinance.
 - Default to Moomoo OpenAPI paper/simulated trading before any live-trading changes.
 - Prefer low-cost and reversible defaults for infrastructure.
 - Prefer Infrastructure as Code over one-off console setup when practical.
