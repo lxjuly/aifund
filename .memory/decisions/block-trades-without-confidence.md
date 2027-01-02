@@ -21,4 +21,6 @@ guessed in favor of trading, which conflicts with [[signal-parser-fails-closed]]
   blocked.
 - The number is the model's own estimate and has not been checked against results,
   so the minimum is only a rough filter.
+- Only a number stated at the first "Confidence" label counts. "Confidence: high"
+  followed by a numbered list is unreadable, where it was once read as 1.0.
 - A bare number above 1, such as "Confidence: 70", counts as unreadable.

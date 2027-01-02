@@ -51,9 +51,16 @@ class SignalParser:
         re.compile(r"\A[\s*_]*" + _RATING_WORD + r"[\s*_.]*\Z", re.IGNORECASE),
     ]
 
-    _confidence_pattern = re.compile(
-        r"\bconfidence\b[^0-9]{0,20}?(\d+(?:\.\d+)?|\.\d+)\s*(%|/\s*100?\b)?",
-        re.IGNORECASE,
+    # A "Confidence" label: at the start of a line, or after the rating on its line.
+    # It ends with a separator, or is a heading with the value on the next line.
+    _confidence_label = re.compile(
+        r"^(?:[^\n]*\brating\b[^\n]*[^\w\n])?(?:[^\w\n]|[\d_])*"
+        r"(?:(?:overall|final|decision|rating)[ \t]+)?confidence(?:[ \t]+(?:level|score))?"
+        r"[ \t*_]*(?:\([^)\n]*\))?[ \t*_]*(?:[:=|\u2013\u2014](?P<inline>[^\n]*)|$)",
+        re.IGNORECASE | re.MULTILINE,
+    )
+    _confidence_value = re.compile(
+        r"[\s*_|:]*(?P<number>\d+(?:\.\d+)?|\.\d+)[ \t]*(?P<unit>%|/[ \t]*100?(?![\d.]))?(?P<rest>.*)"
     )
 
     def parse(
@@ -94,17 +101,33 @@ class SignalParser:
         raise ValueError("Could not extract a supported rating from the final trade decision.")
 
     def _extract_confidence(self, text: str) -> Optional[float]:
-        for match in self._confidence_pattern.finditer(text):
-            value = float(match.group(1))
-            unit = match.group(2)
-            if unit == "%":
-                value /= 100.0
-            elif unit:
-                value /= float(unit.lstrip("/ \t\n"))
-            # A bare number above 1 has no known scale, so it is not a confidence.
-            if value <= 1.0:
-                return value
-        return None
+        """Return the number stated at the first confidence label, or None if unclear."""
+        label = self._confidence_label.search(text)
+        if not label:
+            return None
+        stated = (label.group("inline") or "").strip(" \t\r*_|")
+        on_label_line = bool(stated)
+        if not on_label_line:
+            following = text[label.end():].strip()
+            stated = following.splitlines()[0] if following else ""
+
+        match = self._confidence_value.fullmatch(stated)
+        if not match:
+            return None
+        number, unit = match.group("number"), match.group("unit")
+        rest = match.group("rest").strip(" \t\r*_|")
+        if rest:
+            # Only a comment may follow the number, and only where the number cannot
+            # be something else, such as the "1." of a list or the 1 in "1 of 5".
+            is_clear = on_label_line and (unit or "." in number)
+            if not is_clear or not re.match(r"[(,;\u2013\u2014]|-\s|\.(?:\s|$)", rest):
+                return None
+
+        value = float(number)
+        if unit:
+            value /= 100.0 if unit == "%" else float(unit.lstrip("/ \t"))
+        # A bare number above 1 has no known scale, so it is not a confidence.
+        return value if value <= 1.0 else None
 
     def _extract_thesis_excerpt(self, text: str) -> str:
         cleaned = " ".join(text.split())

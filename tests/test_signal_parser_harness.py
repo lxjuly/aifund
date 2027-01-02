@@ -44,6 +44,53 @@ class SignalParserHarnessTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.parser.parse(symbol="NVDA", raw_decision=raw_decision)
 
+    def test_confidence_is_read_only_from_its_label(self):
+        unreadable = (
+            "Confidence: high\n\n1. Enter slowly",
+            "We have high confidence. 1. Enter now",
+            "Confidence:\n\n1. Enter slowly",
+            "### Confidence\n\n1. Enter slowly",
+            "Confidence:\n\n1.\nEnter slowly",
+            "Confidence: 1. Enter slowly",
+            "Confidence: high (0.9)",
+            "Confidence: 1 of 5",
+            "Confidence: 1/5",
+            "Confidence: 1 to 10",
+            "Confidence: 70",
+            "Confidence:\n\n90% of analysts agree",
+            "Confidence:",
+            "Our confidence grew after 1 strong quarter.",
+            "The bull analyst's confidence: 0.9",
+            # The first label decides, so a later number cannot replace it.
+            "Confidence: high\n\nConfidence: 0.9",
+        )
+        for text in unreadable:
+            with self.subTest(text=text):
+                intent = self.parser.parse(symbol="NVDA", raw_decision=f"**Rating**: Buy\n\n{text}")
+                self.assertIsNone(intent.confidence)
+
+    def test_confidence_formats_that_are_read(self):
+        for text, expected in (
+            ("2. **Confidence**: 0.72", 0.72),
+            ("## 2. Confidence: **0.72**", 0.72),
+            ("**Confidence:** 0.72", 0.72),
+            ("### Confidence\n\n**0.72**", 0.72),
+            ("| Confidence | 0.72 |", 0.72),
+            ("Confidence (0 to 1): 0.72", 0.72),
+            ("Confidence level: 72%", 0.72),
+            ("Confidence: 0.72 (the analysts disagree)", 0.72),
+            ("Confidence: 0.72. The analysts disagree.", 0.72),
+            ("Confidence: 0.72.", 0.72),
+            ("Confidence: 1", 1.0),
+            ("Confidence: 0", 0.0),
+        ):
+            with self.subTest(text=text):
+                intent = self.parser.parse(symbol="NVDA", raw_decision=f"**Rating**: Buy\n\n{text}")
+                self.assertEqual(intent.confidence, expected)
+
+        same_line = self.parser.parse(symbol="NVDA", raw_decision="**Rating**: Buy | **Confidence**: 0.72")
+        self.assertEqual(same_line.confidence, 0.72)
+
 
 if __name__ == "__main__":
     unittest.main()
