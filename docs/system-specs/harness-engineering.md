@@ -43,7 +43,7 @@ Purpose:
 
 Checks:
 - allowlist enforcement
-- confidence threshold enforcement
+- confidence threshold enforcement, including rejection when no confidence is stated
 - no-short behavior
 - max exposure enforcement
 - hold behavior

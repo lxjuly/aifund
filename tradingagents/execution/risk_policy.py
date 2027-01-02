@@ -52,7 +52,11 @@ class RiskPolicy:
         if self.config.allowed_symbols and symbol not in self.config.allowed_symbols:
             reasons.append(f"{symbol} is not in the allowlist.")
 
-        if intent.confidence is not None and intent.confidence < self.config.min_confidence:
+        if intent.confidence is None:
+            # A hold places no order, so only trades need a stated confidence.
+            if normalized_action != "hold":
+                reasons.append("No readable confidence was stated, so the trade is blocked.")
+        elif intent.confidence < self.config.min_confidence:
             reasons.append(
                 f"Confidence {intent.confidence:.2f} is below the minimum {self.config.min_confidence:.2f}."
             )

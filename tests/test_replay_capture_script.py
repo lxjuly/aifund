@@ -23,6 +23,8 @@ class ReplayCaptureScriptTests(unittest.TestCase):
                     """\
                     **Rating**: Buy
 
+                    **Confidence**: 0.8
+
                     **Executive Summary**: Add gradually.
 
                     **Investment Thesis**: The setup is constructive.

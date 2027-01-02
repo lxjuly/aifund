@@ -68,6 +68,27 @@ class RunnerHarnessTests(unittest.TestCase):
         self.assertEqual(result.broker_order["side"], "buy")
         self.assertEqual(len(broker.orders), 1)
 
+    def test_runner_blocks_trade_without_readable_confidence(self):
+        for decision in ("**Rating**: Buy", "**Rating**: Buy\n\nConfidence: 70", "**Rating**: Buy\n\nConfidence: high"):
+            with self.subTest(decision=decision):
+                broker = FakeBroker()
+                runner = TradingAgentRunner(
+                    FakeGraph(decision, "BUY"),
+                    risk_policy=RiskPolicy(
+                        RiskPolicyConfig(allowed_symbols={"NVDA"}, max_total_exposure_pct=0.5)
+                    ),
+                    broker=broker,
+                )
+
+                result = runner.run("NVDA", "2026-04-20")
+
+                self.assertFalse(result.policy_decision.approved)
+                self.assertEqual(
+                    result.policy_decision.reasons,
+                    ["No readable confidence was stated, so the trade is blocked."],
+                )
+                self.assertEqual(broker.orders, [])
+
     def test_runner_hold_signal_does_not_submit_order(self):
         graph = FakeGraph("FINAL TRANSACTION PROPOSAL: **HOLD**", "HOLD")
         broker = FakeBroker()

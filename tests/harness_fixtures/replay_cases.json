@@ -3,7 +3,7 @@
     "name": "nvda_buy_replay",
     "symbol": "NVDA",
     "trade_date": "2026-04-20",
-    "final_trade_decision": "**Rating**: Buy\n\n**Executive Summary**: Initiate a measured long position in NVDA over the next one to three sessions. Favor incremental entry rather than chasing an extended open. Keep position sizing disciplined near 10% of portfolio value and revisit if earnings guidance or broader AI demand weakens.\n\n**Investment Thesis**: The analyst stack is aligned on strong demand for accelerator products, improving sentiment, and constructive technical structure. Risk remains elevated around valuation, but the debate still supports adding exposure rather than waiting for a perfect pullback.",
+    "final_trade_decision": "**Rating**: Buy\n\n**Confidence**: 0.8\n\n**Executive Summary**: Initiate a measured long position in NVDA over the next one to three sessions. Favor incremental entry rather than chasing an extended open. Keep position sizing disciplined near 10% of portfolio value and revisit if earnings guidance or broader AI demand weakens.\n\n**Investment Thesis**: The analyst stack is aligned on strong demand for accelerator products, improving sentiment, and constructive technical structure. Risk remains elevated around valuation, but the debate still supports adding exposure rather than waiting for a perfect pullback.",
     "expected_rating": "BUY",
     "expected_action": "buy",
     "risk_policy": {
@@ -122,7 +122,7 @@
       "pattern_day_trader": false
     },
     "positions": [],
-    "expected_approved": true,
-    "expected_order_side": "buy"
+    "expected_approved": false,
+    "expected_reason_substring": "No readable confidence"
   }
 ]
