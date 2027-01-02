@@ -1,0 +1,280 @@
+# Strategy Pipeline
+
+Status: accepted direction. Step 0 of the build order is done; the pipeline itself is
+not built yet.
+
+## Goal
+
+One pipeline that can test any strategy, whether it is a rule, an ML model or the
+LLM agents, and then run the same strategy on paper through the same code.
+
+The structure follows *Machine Learning for Algorithmic Trading* (Stefan Jansen):
+data, features, signals, portfolio, execution, evaluation. Today aifund wires one
+LLM strategy straight to orders. Here it becomes one plugin among several.
+
+**First version:** US stocks and ETFs, daily bars, long only, no leverage, one
+currency. Out of scope: intraday data, shorting, options, taxes, live trading.
+
+## Shape
+
+```text
+price store --> features --> strategy --> target weights
+ (as_of)                                       |
+                                               v
+                     orders <-- risk checks <-- rebalancer
+                        |
+        +---------------+----------------+
+        v                                v
+  simulated broker                 external broker
+  (backtest, local paper)          (paper first, live later)
+        |
+        v
+  fills, equity --> evaluation
+```
+
+A backtest and a daily paper run differ only in the clock and the broker. The
+features, strategy, rebalancer and risk checks are the same code.
+
+## Strategy interface
+
+```python
+class Strategy(Protocol):
+    name: str
+    def decide(self, ctx: Context) -> Targets | None: ...
+
+class Context:
+    as_of: datetime
+    universe: tuple[str, ...]                    # members known at as_of
+    weights: Mapping[str, float]                 # current holdings
+    def bars(self, symbols, lookback) -> Frame   # only what was known at as_of
+    def features(self, names) -> Frame           # symbol x feature, same rule
+
+@dataclass(frozen=True)
+class Targets:
+    weights: Mapping[str, float]                 # share of equity, each >= 0, sum <= 1
+    notes: Mapping[str, str]                     # optional reasons, for the run record
+```
+
+- **Target weights are the only output.** A symbol left out means zero; the
+  unallocated rest is cash. `None` means "no decision, keep holdings", which is
+  different from empty weights, which means "sell everything".
+- **The context is the only input.** It has no method that returns data after
+  `as_of`, so a strategy cannot look ahead by accident.
+- **Scores are optional.** Most factor and ML strategies produce a score per
+  symbol. A shared `ScoreStrategy` turns scores into weights, such as the top N
+  equally weighted, so the same scores also feed the factor evaluation.
+- **ML training happens inside `decide`.** The model trains on `ctx` data, so its
+  labels end at `as_of`. A 21-day forward return can only be used once those 21
+  days have passed. Models are cached by strategy settings and training date.
+
+| Strategy | How it fits |
+|---|---|
+| Rule, such as momentum | Feature to score to top N |
+| ML model | Retrains on a schedule, predicts scores, then top N |
+| LLM agents | Ratings become weights; Hold keeps the current weight |
+
+**The LLM cannot be fairly backtested.** It may remember past markets from
+training, and some of its research data is still not point-in-time. Judge it on
+forward paper results, next to a baseline run over the same days.
+
+## Data and features
+
+The point-in-time store (`llm_trading`) is the only price source.
+
+- Backtests read in `assumed` mode, because history was fetched on 2027-01-01 and
+  `strict` shows nothing earlier. Paper runs use `strict`. Every result records
+  which mode it used.
+- Features use `adj_*` prices as known at `as_of`. Fills and cash use raw prices.
+- `get_data` reads one ticker for one date in about 20 ms. That is fine for a few
+  tickers, but 500 tickers daily for 12 years would take hours. Add a bulk reader
+  that loads the landed rows once and applies the same rule in memory. A test must
+  show it returns exactly what `get_data` returns.
+- First features: momentum, volatility, distance from the 200-day average, dollar
+  volume. Value and quality wait until there are fundamentals dated by when they
+  were filed. Yahoo's current values must not enter a backtest.
+
+## Backtester
+
+For each trading day D:
+
+1. **Before the open:** apply actions with ex-date D to what was held overnight.
+   Splits change share counts, including queued orders. Dividends are paid in cash.
+   Spin-offs are paid as their cash value, which the store already provides.
+2. **At the open:** fill orders queued on the previous day, sells first. If cash is
+   short, scale the buys down together.
+3. **At the close:** value holdings and record equity.
+4. **If D is a rebalance day:** call the strategy with `as_of` = end of D, run the
+   rebalancer and risk checks, and queue the orders for the next open.
+
+So a decision made with Monday's close trades at Tuesday's open. Nothing fills at
+the price that produced the signal.
+
+| Topic | First version |
+|---|---|
+| Rebalancing | Set per strategy: daily, weekly or monthly (last trading day). Skip trades under 0.5% of equity |
+| Fill price | Next open, moved against us by the slippage |
+| Slippage | 5 bps per side by default. Every report also shows 0, 10 and 20 |
+| Commission | Configurable, 0 by default |
+| Size limit | 1% of the 20-day average volume known at decision time; the rest is cancelled |
+| No bar that day | The order is cancelled and reported |
+| Bars stop for good | Hold at the last close for 5 days, then sell at a configurable loss, and flag it |
+| Idle cash | Earns nothing, which slightly understates cash-heavy strategies |
+
+The 5 bps figure is an assumption, not a measurement. Replace it once paper fills
+exist to compare against.
+
+**Build a small engine rather than adopt one.** `backtrader` is installed but
+unused, and `zipline-reloaded` is the book's engine. Both expect to manage prices
+and adjustments themselves, which would bypass the `as_of` rule, and neither would
+run our risk and broker code. The cost is that we must prove our own engine, which
+is what the checks below are for.
+
+## Fitting the existing execution code
+
+`tradingagents/execution` loads without the LLM libraries, so it can be reused
+where it is.
+
+| Existing piece | Plan |
+|---|---|
+| `AccountSnapshot`, `PositionSnapshot` | Reuse |
+| `OrderRequest` | Add a share quantity and a client order id. Dollar amounts cannot guarantee a full exit, and the id stops a retry from ordering twice |
+| `RiskPolicy` | Keep the limits, and add a check on the whole order list |
+| Confidence check, `SignalParser` | Move behind the LLM plugin in step 3 |
+| `TradingAgentRunner` | Keep until the LLM plugin replaces it |
+| `AlpacaBroker` | Put behind the broker interface; stays optional |
+
+Three problems to fix along the way:
+
+- **Batches can exceed the exposure cap.** `RiskPolicy` checks each order against
+  the same account snapshot. In a test, five buys passed for $500 in total against
+  a $300 cap. Orders must be checked in sequence against the projected account.
+- **Every non-LLM trade would be blocked.** A buy or sell without a confidence is
+  rejected. That is right for the LLM, but momentum has no confidence to state. The
+  rule will apply only to the LLM strategy, where it stays fully in force. Until the
+  risk step (3) is built, the code keeps blocking every trade without a confidence.
+- **Limits need profiles.** The defaults ($100 per trade, 10% per position, 30%
+  total) suit first paper trades but would stop a backtest from ever being
+  invested. Use named `research` and `paper` profiles, and record which one ran.
+  Long-only and no-leverage rules apply in both.
+
+## Broker interface
+
+```python
+class Broker(Protocol):
+    def get_account(self) -> AccountSnapshot: ...
+    def get_positions(self) -> list[PositionSnapshot]: ...
+    def submit_order(self, order: OrderRequest) -> OrderStatus: ...
+    def get_order(self, client_order_id: str) -> OrderStatus: ...
+```
+
+1. **Simulated broker.** Used by the backtester. With its state saved to disk it is
+   also the local paper broker: orders placed tonight fill when the next bar lands
+   in the store. It needs no account or credentials.
+2. **External paper broker.** Moomoo simulated trading is the accepted default
+   (`moomoo-simulated-default-broker`). It tests real order handling.
+3. **Live broker.** Not built. It would use the same interface and still need
+   explicit approval, as `execution-safety-boundaries` requires.
+
+A daily run is: fetch, check data, decide, check risk, submit, reconcile. It must be
+safe to run twice. It stops without ordering if prices are stale or a data check
+fails. Before an external order goes in, it compares the live price with the last
+close, so an overnight split cannot produce a wrong-sized order.
+
+## Evaluation
+
+- **Portfolio:** annual return, volatility, Sharpe, Sortino, maximum drawdown,
+  turnover, total costs, time invested, and all of these against a benchmark.
+- **Signals:** rank correlation between scores and later returns (information
+  coefficient), returns by score group, and how fast the signal fades.
+- **Honesty:** results by year, at each slippage level, and with a confidence range
+  on Sharpe. Every run is logged, including failed ideas, because the best of 50
+  tries looks good by luck. Keep the last two years as a holdout and look once per
+  strategy.
+
+Start with a small metrics module. `alphalens-reloaded` and `pyfolio-reloaded` can
+be added for charts once checked against our Python and pandas versions.
+
+Each run saves its settings, git commit, data mode, latest retrieval time, orders,
+fills, equity and metrics to `~/.local/aifund/runs/<run-id>/`.
+
+## Proving it with 12-month momentum
+
+The baseline ranks by the 12-month return, skipping the latest month as is usual,
+holds the top 3 equally weighted, and rebalances monthly.
+
+**The universe matters more than the rule.** The five stored tickers, and the 30 in
+`DEFAULT_UNIVERSE`, were picked knowing which companies did well. Momentum on a
+list containing NVDA would look brilliant and prove nothing.
+
+The test universe is the nine original sector ETFs instead: XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV
+and XLY, with SPY as the benchmark. They all traded for the whole period, so there
+is little hindsight in the choice. Nine assets cannot prove that momentum works,
+but they can prove that the pipeline does. One known data trap: XLF paid out XLRE
+shares with an ex-date of 2016-09-19. Tiingo codes it as a $4.44 cash dividend, so it
+is recorded as a spin-off in `known_actions.py`.
+
+The engine is accepted when all of these hold:
+
+1. **Known answer:** buying and holding SPY at zero cost matches an independent
+   calculation from prices and dividends.
+2. **No look-ahead:** corrupting every bar after a date changes no decision made on
+   or before it.
+3. **Accounting:** cash plus holdings equals equity every day, through a split, a
+   dividend and a spin-off.
+4. **No free money:** random scores, averaged over many seeds, earn about the
+   equal-weight return minus costs.
+5. **Costs bite:** higher slippage never improves a fixed list of trades.
+6. **Same path:** replaying past days through the daily paper run gives the same
+   orders as the backtest.
+
+Momentum itself should look unremarkable. A very high Sharpe is a bug to find, not
+a result to celebrate.
+
+## Layout
+
+```text
+llm_trading/             price store (exists); add the bulk reader
+aifund/
+  features/              pure functions on point-in-time bars
+  strategies/            base.py, momentum.py, later ml.py and llm.py
+  portfolio/             scores to weights, weights to orders
+  risk/                  order-list checks and profiles, wrapping RiskPolicy
+  brokers/               interface, simulated broker, later external ones
+  backtest/              clock and daily loop
+  evaluation/            metrics and run records
+  cli.py                 aifund backtest | paper | report
+tradingagents/           LLM agents; only strategies/llm.py imports the graph
+```
+
+## Build order
+
+| Step | Delivers | Done when |
+|---|---|---|
+| 0 (done) | Price store branches merged to `main`; sector ETFs fetched | `check` passes for all tickers |
+| 1 | Interface, bulk reader, momentum feature | Bulk reader matches `get_data`; look-ahead test passes |
+| 2 | Simulated broker, daily loop, costs, actions | Checks 1, 3 and 5 pass |
+| 3 | Order-list risk checks and profiles | The $500 against $300 case is stopped |
+| 4 | Metrics, run records, momentum report | Checks 2 and 4 pass on the full engine |
+| 5 | Daily local paper run | Check 6 passes; running twice orders once |
+| 6 | First ML strategy | Compared with momentum after costs, on the holdout |
+| 7 | LLM plugin, external paper broker | LLM and momentum run side by side on paper |
+
+Steps 1 to 4 are the core. Broad stock selection with ML also needs a list of past
+index members that includes delisted companies, and a source for their prices. That
+is a separate data decision before step 6 uses individual stocks.
+
+## Decisions
+
+Settled on 2027-01-01:
+
+1. **Test universe:** the nine original sector ETFs.
+2. **Confidence rule:** applies only to the LLM strategy, once step 3 moves it there.
+3. **Price store branches:** merged to `main` before step 1.
+
+Still open: the source for past index members and delisted prices, needed before
+step 6 uses individual stocks.
+
+## Sources
+
+- [Options Clearing memo 39575, on the XLF distribution](https://miaxglobal.com/sites/default/files/alert-files/XLF_Distribution_39575.pdf)
+- [zipline-reloaded](https://github.com/stefan-jansen/zipline-reloaded)
