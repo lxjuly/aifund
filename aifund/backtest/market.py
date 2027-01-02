@@ -7,7 +7,7 @@ never be passed to a strategy.
 from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from aifund.brokers import Action
@@ -23,21 +23,30 @@ class Day:
 
 
 def load_days(
-    reader: BulkReader, symbols: Iterable[str], start: date, end: date, data_dir: Path | None
+    reader: BulkReader,
+    symbols: Iterable[str],
+    start: date,
+    end: date,
+    data_dir: Path | None,
+    as_of: datetime | None = None,
 ) -> dict[date, Day]:
-    """Every day from `start` to `end` on which any of the symbols traded, in order."""
+    """Every day from `start` to `end` on which any of the symbols traded, in order.
+
+    As known at `as_of`, by default the end of `end`.
+    """
     symbols = list(symbols)
     days: dict[date, Day] = defaultdict(Day)
-    bars = reader.read(symbols, end)
+    as_of = as_of or end
+    bars = reader.read(symbols, as_of)
     for (symbol, stamp), opened, closed in zip(bars.index, bars["open"], bars["close"]):
-        if stamp.date() >= start:
+        if start <= stamp.date() <= end:
             day = days[stamp.date()]
             day.closes[symbol] = closed
             if opened > 0:
                 day.opens[symbol] = opened
     for symbol in symbols:
-        for row in get_actions(symbol, end, reader.mode, data_dir).to_pylist():
+        for row in get_actions(symbol, as_of, reader.mode, data_dir).to_pylist():
             # A spin-off on the first known bar has no value, and nobody held it before.
-            if row["ex_date"] >= start and row["value"] is not None:
+            if start <= row["ex_date"] <= end and row["value"] is not None:
                 days[row["ex_date"]].actions.append(Action(symbol, row["action_type"], row["value"]))
     return dict(sorted(days.items()))

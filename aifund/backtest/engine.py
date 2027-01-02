@@ -5,18 +5,19 @@ A decision made after the close of day D fills at the open of the next trading d
 
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Literal
 
 import pandas as pd
 
-from aifund.brokers import OrderStatus, SimulatedBroker
+from aifund.brokers import Broker, OrderStatus, SimulatedBroker
 from aifund.brokers.simulated import Event, Fill
 from aifund.portfolio import rebalance
 from aifund.risk import RESEARCH, Check, RiskProfile, place_orders
 from aifund.strategies import Context, Strategy, Targets, decide
 from llm_trading.bulk import BulkReader
+from tradingagents.execution.kill_switch import KillSwitch
 
 from .market import load_days
 
@@ -36,6 +37,12 @@ class Settings:
     missing_days: int = 5  # days without a bar before a holding is written off
     missing_loss: float = 0.30  # loss taken when that happens
     risk: RiskProfile = RESEARCH
+
+    @property
+    def broker(self) -> dict[str, float]:
+        """The settings of the simulated broker."""
+        names = ("slippage_bps", "commission_per_share", "missing_days", "missing_loss")
+        return {name: getattr(self, name) for name in names}
 
 
 @dataclass
@@ -73,14 +80,11 @@ def run(
     days = load_days(reader, universe, settings.start, settings.end, data_dir)
     if not days:
         raise LookupError(f"no bars known between {settings.start} and {settings.end}")
-    broker = SimulatedBroker(
-        settings.cash,
-        slippage_bps=settings.slippage_bps,
-        commission_per_share=settings.commission_per_share,
-        missing_days=settings.missing_days,
-        missing_loss=settings.missing_loss,
-    )
-    decision_days = _decision_days(list(days), settings.schedule)
+    broker = SimulatedBroker(settings.cash, **settings.broker)
+    # Nothing could fill after the final day, so there is no decision on it. Looking at the
+    # next trading day is not look-ahead: exchange calendars are published years in advance.
+    dates = list(days)
+    decision_days = {d for d, following in zip(dates, dates[1:]) if ends_period(d, following, settings.schedule)}
     targets, checks, curve = {}, {}, []
     for day, market in days.items():
         broker.open_day(day, market.opens, market.actions)
@@ -88,7 +92,9 @@ def run(
         account = broker.get_account()
         curve.append((day, account.cash, account.equity - account.cash, account.equity))
         if day in decision_days:
-            targets[day], checks[day] = _decide_and_order(strategy, universe, settings, reader, broker, day)
+            targets[day], checks[day] = decide_and_order(
+                strategy, universe, settings, reader, broker, day, kill_switch=None
+            )
 
     return Result(
         strategy.name, universe, reader.mode, settings,
@@ -97,10 +103,24 @@ def run(
     )
 
 
-def _decide_and_order(strategy, universe, settings, reader, broker, day) -> tuple[Targets | None, list[Check]]:
+def decide_and_order(
+    strategy: Strategy,
+    universe: tuple[str, ...],
+    settings: Settings,
+    reader: BulkReader,
+    broker: Broker,
+    day: date,
+    *,
+    as_of: date | datetime | None = None,
+    kill_switch: KillSwitch | None,
+) -> tuple[Targets | None, list[Check]]:
+    """Ask for a decision after the close of `day` and send the orders it needs.
+
+    Backtests and paper runs both come through here. `as_of` is by default the end of `day`.
+    """
     equity = broker.get_account().equity
     positions = broker.get_positions()
-    ctx = Context(reader, day, universe, {p.symbol: p.market_value / equity for p in positions})
+    ctx = Context(reader, as_of or day, universe, {p.symbol: p.market_value / equity for p in positions})
     targets = decide(strategy, ctx)
     if targets is None:
         return None, []
@@ -117,15 +137,11 @@ def _decide_and_order(strategy, universe, settings, reader, broker, day) -> tupl
         min_trade=settings.min_trade,
         max_participation=settings.max_participation,
     )
-    return targets, place_orders(broker, orders, prices, settings.risk, universe, kill_switch=None)
+    return targets, place_orders(broker, orders, prices, settings.risk, universe, kill_switch=kill_switch)
 
 
-def _decision_days(days: list[date], schedule: str) -> set[date]:
-    """The last trading day of each period. The final day is left out: nothing could fill.
-
-    Looking at the next trading day is not look-ahead: exchange calendars are published
-    years in advance.
-    """
+def ends_period(day: date, following: date, schedule: str) -> bool:
+    """Whether `day` is the last trading day of its period, given the next trading day."""
     period = {
         "daily": lambda d: d,
         "weekly": lambda d: d.isocalendar()[:2],
@@ -133,4 +149,4 @@ def _decision_days(days: list[date], schedule: str) -> set[date]:
     }.get(schedule)
     if period is None:
         raise ValueError(f"unknown schedule: {schedule!r}")
-    return {day for day, following in zip(days, days[1:]) if period(day) != period(following)}
+    return period(day) != period(following)
