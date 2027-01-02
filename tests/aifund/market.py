@@ -19,11 +19,11 @@ def bar(day: date, close: float, *, div=0.0, split=1.0, volume=1000) -> dict:
                 volume=volume, divCash=div, splitFactor=split)
 
 
-def random_walks(days: list[date], seed: int = 3) -> dict[str, list[dict]]:
+def random_walks(days: list[date], seed: int = 3, symbols=SYMBOLS) -> dict[str, list[dict]]:
     """Prices with a few splits and dividends, which change the adjusted history."""
     rng = random.Random(seed)
     market = {}
-    for offset, symbol in enumerate(SYMBOLS):
+    for offset, symbol in enumerate(symbols):
         price, bars = 100.0, []
         for i, day in enumerate(days):
             price *= math.exp(rng.gauss(0.0003, 0.02))
