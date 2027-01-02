@@ -6,7 +6,7 @@ or after the close wait for the next `open_day`.
 """
 
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from datetime import date
 from typing import Literal
 
@@ -106,6 +106,31 @@ class SimulatedBroker:
     @property
     def orders(self) -> list[OrderStatus]:
         return [replace(o) for o in self._orders.values()]
+
+    # Saving and loading, for an account that lives longer than one process
+
+    def state(self) -> dict:
+        """Everything but the settings, as plain values for JSON."""
+        return {
+            "cash": self.cash,
+            "shares": dict(self.shares),
+            "last_close": dict(self._last_close),
+            "days_missing": dict(self._days_missing),
+            "orders": [asdict(o) for o in self._orders.values()],
+            "queued": list(self._queued),
+            "fills": [{**asdict(f), "day": f.day.isoformat()} for f in self.fills],
+            "events": [{**asdict(e), "day": e.day.isoformat()} for e in self.events],
+        }
+
+    def restore(self, state: dict) -> None:
+        self.cash = state["cash"]
+        self.shares = dict(state["shares"])
+        self._last_close = dict(state["last_close"])
+        self._days_missing = dict(state["days_missing"])
+        self._orders = {o["client_order_id"]: OrderStatus(**o) for o in state["orders"]}
+        self._queued = list(state["queued"])
+        self.fills = [Fill(**{**f, "day": date.fromisoformat(f["day"])}) for f in state["fills"]]
+        self.events = [Event(**{**e, "day": date.fromisoformat(e["day"])}) for e in state["events"]]
 
     # The passing of time
 

@@ -1,7 +1,7 @@
 # Strategy Pipeline
 
-Status: accepted direction. Steps 0 to 4 of the build order are done, which is
-the core: a strategy can be backtested, evaluated and recorded. There is no paper run yet.
+Status: accepted direction. Steps 0 to 5 of the build order are done: a strategy
+can be backtested, evaluated, recorded and run on paper with a simulated broker.
 
 ## Goal
 
@@ -194,10 +194,31 @@ class Broker(Protocol):
 3. **Live broker.** Not built. It would use the same interface and still need
    explicit approval, as `execution-safety-boundaries` requires.
 
-A daily run is: fetch, check data, decide, check risk, submit, reconcile. It must be
-safe to run twice. It stops without ordering if prices are stale or a data check
-fails. Before an external order goes in, it compares the live price with the last
-close, so an overnight split cannot produce a wrong-sized order.
+### Daily paper run
+
+`uv run aifund paper momentum`, every evening after 20:30 New York time. It fetches,
+checks the data, works through the new days, decides if a decision is due, checks risk
+and places the orders. The account is one file, in `~/.local/aifund/paper/<strategy>/`.
+It starts with $1,000, uses the `paper` limits and reads prices in `strict` mode.
+
+- **Safe to run twice, or to crash.** Everything is saved in one step at the end. Two
+  runs at once are refused.
+- **Never trades in hindsight.** Orders are only placed before the open they fill at. Days
+  that were missed are worked through, and a missed decision is made late, on the next
+  evening, for the next open.
+- **Stops rather than guesses** when prices are not up to date, a data check fails, the
+  kill switch is on, the clock went back, the settings changed, or the saved cash and
+  shares do not follow from the recorded trades.
+- **Trading days** come from the exchange's holiday rules in `aifund/calendar.py`. They
+  match all stored days since 2015 except two days of mourning. After such a closure the
+  prices look late, so the run stops for an evening.
+- **One bad ticker stops everything.** A symbol in the universe that stops trading for
+  good needs a person to decide what to do.
+- **Later corrections to a day already worked through are not applied** to the account.
+
+Before an external order goes in, step 7 must compare the live price with the last close,
+so an overnight split cannot produce a wrong-sized order. The simulated broker resizes
+queued orders itself.
 
 ## Evaluation
 
@@ -269,8 +290,10 @@ aifund/
   risk/                  order-list checks, profiles, the gate to the broker
   brokers/               interface, simulated broker, later external ones
   backtest/              clock and daily loop
+  paper/                 saved account and daily run
+  calendar.py            exchange trading days
   evaluation/            metrics and run records
-  cli.py                 aifund backtest | runs | stop | resume | status, later paper
+  cli.py                 aifund backtest | runs | paper | stop | resume | status
 tradingagents/           LLM agents; only strategies/llm.py imports the graph
 ```
 
@@ -283,7 +306,7 @@ tradingagents/           LLM agents; only strategies/llm.py imports the graph
 | 2 (done) | Simulated broker, daily loop, costs, actions | Checks 1, 3 and 5 pass |
 | 3 (done) | Order-list risk checks, profiles, kill switch | The $500 against $300 case is stopped |
 | 4 (done) | Metrics, run records, momentum report | Checks 2 and 4 pass on the full engine |
-| 5 | Daily local paper run | Check 6 passes; running twice orders once |
+| 5 (done) | Daily local paper run | Check 6 passes; running twice orders once |
 | 6 | First ML strategy | Compared with momentum after costs, on the holdout |
 | 7 | LLM plugin, external paper broker | LLM and momentum run side by side on paper |
 

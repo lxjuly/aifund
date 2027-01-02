@@ -1,20 +1,26 @@
-"""aifund backtest | runs | stop | resume | status"""
+"""aifund backtest | runs | paper | stop | resume | status"""
 
 import argparse
-from datetime import date, timedelta
+from dataclasses import replace
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from aifund.backtest import Settings
 from aifund.evaluation import HOLDOUT_START, HoldoutUsed, check_holdout, evaluate, save, saved_runs
+from aifund.paper import AccountError, StalePrices, run_day
 from aifund.risk import PAPER, RESEARCH
 from aifund.strategies import momentum
 from aifund.universe import SECTOR_ETFS
+from llm_trading import cli as store
+from llm_trading.bulk import BulkReader
+from llm_trading.checks import check_data
 from llm_trading.landing import DEFAULT_DATA_DIR
 from tradingagents.execution.kill_switch import KillSwitch
 
 STRATEGIES = {"momentum": momentum}
 PROFILES = {p.name: p for p in (RESEARCH, PAPER)}
 LAST_OPEN_DAY = HOLDOUT_START - timedelta(days=1)
+PAPER_CASH = 1000.0  # small, so that the $100 order limit is not far below a position
 
 
 def main(argv: list[str] | None = None, switch: KillSwitch | None = None) -> None:
@@ -36,6 +42,12 @@ def main(argv: list[str] | None = None, switch: KillSwitch | None = None) -> Non
                       help=f"use the data from {HOLDOUT_START} on, which each strategy may do once")
 
     commands.add_parser("runs", help="list the saved backtests")
+    paper = commands.add_parser(
+        "paper", help="bring the paper account up to date; run it every evening after 20:30 New York time")
+    paper.add_argument("strategy", choices=STRATEGIES)
+    paper.add_argument("--hold", type=int, default=3, help="how many symbols to hold")
+    paper.add_argument("--cash", type=float, default=PAPER_CASH, help="used once, when the account is opened")
+    paper.add_argument("--no-fetch", action="store_true", help="use the prices already in the store")
     stop = commands.add_parser("stop", help="refuse every new order; does not cancel orders or close positions")
     stop.add_argument("reason", nargs="*")
     commands.add_parser("resume", help="allow orders again")
@@ -47,6 +59,11 @@ def main(argv: list[str] | None = None, switch: KillSwitch | None = None) -> Non
             _backtest(args)
         except (HoldoutUsed, LookupError, ValueError) as problem:
             parser.exit(1, f"{problem}\n")
+    elif args.command == "paper":
+        try:
+            _paper(args, switch or KillSwitch())
+        except (AccountError, LookupError, StalePrices, ValueError) as problem:
+            parser.exit(1, f"Nothing was done: {problem}\n")
     elif args.command == "runs":
         _list_runs(args.data_dir / "runs")
     else:
@@ -66,6 +83,40 @@ def _backtest(args) -> None:
     saved = save(evaluation, holdout=args.holdout, runs_dir=runs_dir)
     print((saved.folder / "report.md").read_text(encoding="utf-8"))
     print(f"Saved in {saved.folder}")
+
+
+def _paper(args, switch: KillSwitch) -> None:
+    strategy = STRATEGIES[args.strategy](args.hold)
+    if not args.no_fetch:
+        # A failed download is not the end: whether the prices are fresh is checked below.
+        store.fetch(argparse.Namespace(config=store.DEFAULT_CONFIG, data_dir=args.data_dir, full=False))
+    problems = [f"{t}: {p}" for t, found in check_data(list(SECTOR_ETFS), args.data_dir).items() for p in found]
+    if problems:
+        raise ValueError("the price data has problems: " + "; ".join(problems))
+    settings = replace(Settings(date.min, date.max), cash=args.cash, risk=PAPER)
+    reader = BulkReader(SECTOR_ETFS, "strict", args.data_dir)
+    folder = args.data_dir / "paper" / strategy.name
+    outcome = run_day(folder, strategy, SECTOR_ETFS, settings, now=datetime.now(UTC), reader=reader,
+                      data_dir=args.data_dir, kill_switch=switch)
+    _show(outcome, strategy.name)
+
+
+def _show(outcome, name: str) -> None:
+    account = outcome.broker.get_account()
+    print(f"{name}, paper account after the close on {outcome.day}{' (new)' if outcome.opened else ''}")
+    print(f"  worth ${account.equity:,.2f}, of which ${account.cash:,.2f} cash; {outcome.days} new days")
+    for p in outcome.broker.get_positions():
+        print(f"  holds {p.qty:.4f} {p.symbol}, worth ${p.market_value:,.2f}")
+    for f in outcome.fills:
+        print(f"  {'bought' if f.side == 'buy' else 'sold'} {f.qty:.4f} {f.symbol} at ${f.price:,.2f} on {f.day}")
+    for e in outcome.events:
+        print(f"  {e.kind} {e.symbol} on {e.day}: ${e.cash:,.2f}")
+    print(f"  {outcome.note}")
+    for o in outcome.orders:
+        print(f"  order: {o.side} {o.qty:.4f} {o.symbol}")
+    for c in outcome.checks:
+        if c.reasons:
+            print(f"  limited: {c.order.symbol} from {c.order.qty:.4f} to {c.qty:.4f} shares ({', '.join(c.reasons)})")
 
 
 def _list_runs(runs_dir: Path) -> None:
