@@ -41,6 +41,8 @@ Operate autonomously by default.
 ## Project Layout
 
 - `tradingagents/`: upstream framework and local extensions
+- `llm_trading/`: point-in-time daily prices from Tiingo (`uv run llm-trading fetch`, then `check`);
+  data lives in `~/.local/aifund`, never in the repo
 - `examples/`: runnable examples and operator entrypoints
 - `docs/system-specs/`: durable architecture and system design notes
 - `docs/task-specs/`: narrower implementation tasks and work packages
