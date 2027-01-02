@@ -1,7 +1,7 @@
 # Strategy Pipeline
 
-Status: accepted direction. Steps 0 and 1 of the build order are done. There is no
-backtester yet.
+Status: accepted direction. Steps 0 to 2 of the build order are done. The
+backtester runs, but without risk checks or an evaluation report.
 
 ## Goal
 
@@ -117,8 +117,11 @@ the price that produced the signal.
 | Commission | Configurable, 0 by default |
 | Size limit | 1% of the 20-day average volume known at decision time; the rest is cancelled |
 | No bar that day | The order is cancelled and reported |
-| Bars stop for good | Hold at the last close for 5 days, then sell at a configurable loss, and flag it |
+| Bars stop for good | Hold at the last close for 5 days, then sell at a configurable loss (30% by default), and flag it |
 | Idle cash | Earns nothing, which slightly understates cash-heavy strategies |
+
+Payouts are reinvested at the next rebalance, so results differ slightly from adjusted
+prices, which assume it happens at once.
 
 The 5 bps figure is an assumption, not a measurement. Replace it once paper fills
 exist to compare against.
@@ -137,7 +140,7 @@ where it is.
 | Existing piece | Plan |
 |---|---|
 | `AccountSnapshot`, `PositionSnapshot` | Reuse |
-| `OrderRequest` | Add a share quantity and a client order id. Dollar amounts cannot guarantee a full exit, and the id stops a retry from ordering twice |
+| `OrderRequest` | Now also takes a share quantity and a client order id. Dollar amounts cannot guarantee a full exit, and the id stops a retry from ordering twice |
 | `RiskPolicy` | Keep the limits, and add a check on the whole order list |
 | Confidence check, `SignalParser` | Move behind the LLM plugin in step 3 |
 | `TradingAgentRunner` | Keep until the LLM plugin replaces it |
@@ -252,7 +255,7 @@ tradingagents/           LLM agents; only strategies/llm.py imports the graph
 |---|---|---|
 | 0 (done) | Price store branches merged to `main`; sector ETFs fetched | `check` passes for all tickers |
 | 1 (done) | Interface, bulk reader, momentum feature | Bulk reader matches `get_data`; look-ahead test passes |
-| 2 | Simulated broker, daily loop, costs, actions | Checks 1, 3 and 5 pass |
+| 2 (done) | Simulated broker, daily loop, costs, actions | Checks 1, 3 and 5 pass |
 | 3 | Order-list risk checks and profiles | The $500 against $300 case is stopped |
 | 4 | Metrics, run records, momentum report | Checks 2 and 4 pass on the full engine |
 | 5 | Daily local paper run | Check 6 passes; running twice orders once |
