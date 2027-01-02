@@ -43,7 +43,7 @@ llm-trading = "llm_trading.cli:main"
 dev = ["pytest"]
 
 [tool.setuptools.packages.find]
-include = ["tradingagents*", "cli*", "llm_trading*"]
+include = ["tradingagents*", "cli*", "llm_trading*", "aifund*"]
 
 [tool.setuptools.package-data]
 cli = ["static/*"]
