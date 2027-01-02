@@ -1,7 +1,7 @@
 # Strategy Pipeline
 
-Status: accepted direction. Step 0 of the build order is done; the pipeline itself is
-not built yet.
+Status: accepted direction. Steps 0 and 1 of the build order are done. There is no
+backtester yet.
 
 ## Goal
 
@@ -46,8 +46,8 @@ class Context:
     as_of: datetime
     universe: tuple[str, ...]                    # members known at as_of
     weights: Mapping[str, float]                 # current holdings
-    def bars(self, symbols, lookback) -> Frame   # only what was known at as_of
-    def features(self, names) -> Frame           # symbol x feature, same rule
+    def bars(self, symbols, lookback) -> DataFrame   # only what was known at as_of
+    def features(self, names) -> DataFrame           # symbol x feature, same rule
 
 @dataclass(frozen=True)
 class Targets:
@@ -86,10 +86,10 @@ The point-in-time store (`llm_trading`) is the only price source.
   which mode it used.
 - Features use `adj_*` prices as known at `as_of`. Fills and cash use raw prices.
 - `get_data` reads one ticker for one date in about 20 ms. That is fine for a few
-  tickers, but 500 tickers daily for 12 years would take hours. Add a bulk reader
-  that loads the landed rows once and applies the same rule in memory. A test must
-  show it returns exactly what `get_data` returns.
-- First features: momentum, volatility, distance from the 200-day average, dollar
+  tickers, but 500 tickers daily for 12 years would take hours. `llm_trading/bulk.py`
+  loads the landed rows once and applies the same rule in memory, in about 0.2 ms. A
+  test holds it to the answers `get_data` gives.
+- Momentum is built. Next: volatility, distance from the 200-day average, dollar
   volume. Value and quality wait until there are fundamentals dated by when they
   were filed. Yahoo's current values must not enter a backtest.
 
@@ -233,7 +233,7 @@ a result to celebrate.
 ## Layout
 
 ```text
-llm_trading/             price store (exists); add the bulk reader
+llm_trading/             price store, including the bulk reader
 aifund/
   features/              pure functions on point-in-time bars
   strategies/            base.py, momentum.py, later ml.py and llm.py
@@ -251,7 +251,7 @@ tradingagents/           LLM agents; only strategies/llm.py imports the graph
 | Step | Delivers | Done when |
 |---|---|---|
 | 0 (done) | Price store branches merged to `main`; sector ETFs fetched | `check` passes for all tickers |
-| 1 | Interface, bulk reader, momentum feature | Bulk reader matches `get_data`; look-ahead test passes |
+| 1 (done) | Interface, bulk reader, momentum feature | Bulk reader matches `get_data`; look-ahead test passes |
 | 2 | Simulated broker, daily loop, costs, actions | Checks 1, 3 and 5 pass |
 | 3 | Order-list risk checks and profiles | The $500 against $300 case is stopped |
 | 4 | Metrics, run records, momentum report | Checks 2 and 4 pass on the full engine |
