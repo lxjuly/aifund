@@ -5,6 +5,7 @@ from typing import Any, Optional
 
 import requests
 
+from ..kill_switch import KillSwitch
 from ..schemas import AccountSnapshot, OrderRequest, PositionSnapshot
 
 
@@ -19,7 +20,9 @@ class AlpacaBroker:
         paper: bool = True,
         base_url: Optional[str] = None,
         session: Optional[requests.Session] = None,
+        kill_switch: Optional[KillSwitch] = None,
     ):
+        self.kill_switch = kill_switch or KillSwitch()
         self.api_key = api_key or os.getenv("ALPACA_API_KEY")
         self.secret_key = secret_key or os.getenv("ALPACA_SECRET_KEY")
         self.base_url = base_url or (
@@ -62,6 +65,8 @@ class AlpacaBroker:
         ]
 
     def submit_order(self, order: OrderRequest) -> dict[str, Any]:
+        # Checked here, at the last step, so that no caller can skip it.
+        self.kill_switch.check()
         body = {
             "symbol": order.symbol,
             "side": order.side,
