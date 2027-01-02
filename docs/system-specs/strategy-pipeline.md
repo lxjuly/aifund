@@ -1,7 +1,7 @@
 # Strategy Pipeline
 
-Status: accepted direction. Steps 0 to 2 of the build order are done. The
-backtester runs, but without risk checks or an evaluation report.
+Status: accepted direction. Steps 0 to 3 of the build order are done. The
+backtester runs with risk checks, but there is no evaluation report yet.
 
 ## Goal
 
@@ -141,24 +141,40 @@ where it is.
 |---|---|
 | `AccountSnapshot`, `PositionSnapshot` | Reuse |
 | `OrderRequest` | Now also takes a share quantity and a client order id. Dollar amounts cannot guarantee a full exit, and the id stops a retry from ordering twice |
-| `RiskPolicy` | Keep the limits, and add a check on the whole order list |
-| Confidence check, `SignalParser` | Move behind the LLM plugin in step 3 |
+| `RiskPolicy` | Stays in front of the LLM runner. The pipeline uses `aifund/risk`, which checks the whole order list with the same limits |
+| Confidence check, `SignalParser` | LLM runner only; move into the LLM plugin with it |
 | `TradingAgentRunner` | Keep until the LLM plugin replaces it |
 | `AlpacaBroker` | Put behind the broker interface; stays optional |
 
-Three problems to fix along the way:
+## Risk checks
 
-- **Batches can exceed the exposure cap.** `RiskPolicy` checks each order against
-  the same account snapshot. In a test, five buys passed for $500 in total against
-  a $300 cap. Orders must be checked in sequence against the projected account.
-- **Every non-LLM trade would be blocked.** A buy or sell without a confidence is
-  rejected. That is right for the LLM, but momentum has no confidence to state. The
-  rule will apply only to the LLM strategy, where it stays fully in force. Until the
-  risk step (3) is built, the code keeps blocking every trade without a confidence.
-- **Limits need profiles.** The defaults ($100 per trade, 10% per position, 30%
-  total) suit first paper trades but would stop a backtest from ever being
-  invested. Use named `research` and `paper` profiles, and record which one ran.
-  Long-only and no-leverage rules apply in both.
+`aifund/risk` is the only way from a list of orders to a broker, in backtests and paper
+runs alike. It checks the orders together against the account they would leave behind.
+Checked one at a time, five buys of $100 each used to pass a $300 cap.
+
+- **Sells come first**, so the buys can use the room they free up. If the buys together
+  need more than there is, all shrink by the same share.
+- **Too large is trimmed, unclear is blocked.** An unknown symbol, price, size or account
+  value blocks the order.
+- **Named profiles.** Every result records which one ran. Long only and no leverage hold
+  in both.
+
+| Profile | Per order | Per symbol | Total invested |
+|---|---|---|---|
+| `research` | no limit | 100% | 100% |
+| `paper` | $100 | 10% | 30% |
+
+- **Limits stop buying; they do not force selling.** Rising prices can carry holdings
+  above a cap. In a 2016 to 2024 paper-profile backtest the 30% cap peaked at 33.8%.
+- **No confidence needed.** Only the LLM runner asks for one, and there the rule is
+  unchanged.
+- **The LLM runner still checks one order per run.** It sees what the broker holds, but
+  not orders that are still waiting to fill. This ends when step 7 replaces it.
+
+**Kill switch:** `aifund stop`, `aifund resume` and `aifund status`. While the file
+`~/.local/aifund/STOP` exists, no order is sent, sells included. The Alpaca broker
+checks it too, so the LLM runner cannot get around it. It does not cancel orders already
+sent or close positions, and nothing switches it on automatically.
 
 ## Broker interface
 
@@ -241,11 +257,11 @@ aifund/
   features/              pure functions on point-in-time bars
   strategies/            base.py, momentum.py, later ml.py and llm.py
   portfolio/             scores to weights, weights to orders
-  risk/                  order-list checks and profiles, wrapping RiskPolicy
+  risk/                  order-list checks, profiles, the gate to the broker
   brokers/               interface, simulated broker, later external ones
   backtest/              clock and daily loop
   evaluation/            metrics and run records
-  cli.py                 aifund backtest | paper | report
+  cli.py                 aifund stop | resume | status, later backtest | paper | report
 tradingagents/           LLM agents; only strategies/llm.py imports the graph
 ```
 
@@ -256,7 +272,7 @@ tradingagents/           LLM agents; only strategies/llm.py imports the graph
 | 0 (done) | Price store branches merged to `main`; sector ETFs fetched | `check` passes for all tickers |
 | 1 (done) | Interface, bulk reader, momentum feature | Bulk reader matches `get_data`; look-ahead test passes |
 | 2 (done) | Simulated broker, daily loop, costs, actions | Checks 1, 3 and 5 pass |
-| 3 | Order-list risk checks and profiles | The $500 against $300 case is stopped |
+| 3 (done) | Order-list risk checks, profiles, kill switch | The $500 against $300 case is stopped |
 | 4 | Metrics, run records, momentum report | Checks 2 and 4 pass on the full engine |
 | 5 | Daily local paper run | Check 6 passes; running twice orders once |
 | 6 | First ML strategy | Compared with momentum after costs, on the holdout |
@@ -271,7 +287,7 @@ is a separate data decision before step 6 uses individual stocks.
 Settled on 2027-01-01:
 
 1. **Test universe:** the nine original sector ETFs.
-2. **Confidence rule:** applies only to the LLM strategy, once step 3 moves it there.
+2. **Confidence rule:** applies only to the LLM strategy, which it does since step 3.
 3. **Price store branches:** merged to `main` before step 1.
 
 Still open: the source for past index members and delisted prices, needed before

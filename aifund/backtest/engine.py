@@ -14,6 +14,7 @@ import pandas as pd
 from aifund.brokers import OrderStatus, SimulatedBroker
 from aifund.brokers.simulated import Event, Fill
 from aifund.portfolio import rebalance
+from aifund.risk import RESEARCH, Check, RiskProfile, place_orders
 from aifund.strategies import Context, Strategy, Targets, decide
 from llm_trading.bulk import BulkReader
 
@@ -34,6 +35,7 @@ class Settings:
     max_participation: float = 0.01  # share of the 20-day average volume
     missing_days: int = 5  # days without a bar before a holding is written off
     missing_loss: float = 0.30  # loss taken when that happens
+    risk: RiskProfile = RESEARCH
 
 
 @dataclass
@@ -44,6 +46,7 @@ class Result:
     settings: Settings
     equity: pd.DataFrame  # one row per day: cash, holdings, equity
     targets: dict[date, Targets | None]
+    checks: dict[date, list[Check]]  # what the risk check did to each order
     orders: list[OrderStatus]
     fills: list[Fill]
     events: list[Event]
@@ -78,43 +81,43 @@ def run(
         missing_loss=settings.missing_loss,
     )
     decision_days = _decision_days(list(days), settings.schedule)
-    targets, curve = {}, []
+    targets, checks, curve = {}, {}, []
     for day, market in days.items():
         broker.open_day(day, market.opens, market.actions)
         broker.close_day(market.closes)
         account = broker.get_account()
         curve.append((day, account.cash, account.equity - account.cash, account.equity))
         if day in decision_days:
-            targets[day] = _decide_and_order(strategy, universe, settings, reader, broker, day)
+            targets[day], checks[day] = _decide_and_order(strategy, universe, settings, reader, broker, day)
 
     return Result(
         strategy.name, universe, reader.mode, settings,
         pd.DataFrame(curve, columns=["date", "cash", "holdings", "equity"]).set_index("date"),
-        targets, broker.orders, broker.fills, broker.events,
+        targets, checks, broker.orders, broker.fills, broker.events,
     )
 
 
-def _decide_and_order(strategy, universe, settings, reader, broker, day) -> Targets | None:
+def _decide_and_order(strategy, universe, settings, reader, broker, day) -> tuple[Targets | None, list[Check]]:
     equity = broker.get_account().equity
     positions = broker.get_positions()
     ctx = Context(reader, day, universe, {p.symbol: p.market_value / equity for p in positions})
     targets = decide(strategy, ctx)
     if targets is None:
-        return None
+        return None, []
     # Sized only from what was known that evening, like the decision itself.
     bars = ctx.bars(lookback=VOLUME_DAYS).groupby(level="ticker")
-    for order in rebalance(
+    prices = bars["close"].last().to_dict()
+    orders = rebalance(
         targets.weights,
         {p.symbol: p.qty for p in positions},
         equity,
-        bars["close"].last().to_dict(),
+        prices,
         bars["adj_volume"].mean().to_dict(),
         order_prefix=day.isoformat(),
         min_trade=settings.min_trade,
         max_participation=settings.max_participation,
-    ):
-        broker.submit_order(order)
-    return targets
+    )
+    return targets, place_orders(broker, orders, prices, settings.risk, universe, kill_switch=None)
 
 
 def _decision_days(days: list[date], schedule: str) -> set[date]:

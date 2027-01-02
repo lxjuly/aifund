@@ -7,6 +7,7 @@ import pytest
 
 from aifund.backtest import Settings, run
 from aifund.portfolio import rebalance
+from aifund.risk import PAPER
 from aifund.strategies import ScoreStrategy, Targets, momentum
 from llm_trading import get_actions, get_data
 
@@ -176,6 +177,21 @@ def test_the_result_records_how_it_was_made(store):
     result = run(ScoreStrategy("m", "momentum_12_1", 1), SYMBOLS, settings(), data_dir=store)
     assert (result.strategy, result.universe, result.mode) == ("m", SYMBOLS, "assumed")
     assert result.settings.slippage_bps == 0 and len(result.fills_frame()) == len(result.fills)
+
+
+def test_the_risk_profile_limits_a_backtest(store):
+    result = run(momentum(2), SYMBOLS, settings(risk=PAPER), data_dir=store)
+    assert result.settings.risk.name == "paper" and result.fills
+    # Orders are sized at the close before the fill, so an overnight move adds a little.
+    assert max(f.qty * f.price for f in result.fills) < 115
+    trimmed = [c for checks in result.checks.values() for c in checks if c.reasons]
+    assert trimmed and all(c.qty < c.order.qty for c in trimmed)
+
+
+def test_research_limits_hold_a_full_portfolio(store):
+    result = run(Always({s: 0.25 for s in SYMBOLS}), SYMBOLS, settings(), data_dir=store)
+    invested = result.equity["holdings"] / result.equity["equity"]
+    assert invested.iloc[-1] > 0.97 and invested.max() <= 1 + 1e-9
 
 
 # Rebalancing

@@ -38,6 +38,7 @@ dependencies = [
 [project.scripts]
 tradingagents = "cli.main:app"
 llm-trading = "llm_trading.cli:main"
+aifund = "aifund.cli:main"
 
 [dependency-groups]
 dev = ["pytest"]

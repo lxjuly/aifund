@@ -10,6 +10,7 @@ from rich.panel import Panel
 
 from tradingagents.execution.broker.alpaca import AlpacaBroker
 from tradingagents.execution.config import load_execution_env
+from tradingagents.execution.kill_switch import KillSwitch
 from tradingagents.execution.risk_policy import RiskPolicy
 from tradingagents.execution.runner import TradingAgentRunner
 from tradingagents.graph.trading_graph import TradingAgentsGraph
@@ -72,6 +73,10 @@ def paper_trade(
     ),
 ) -> None:
     """Run TradingAgents non-interactively and evaluate the result against the execution policy."""
+    if submit_orders and (reason := KillSwitch().reason()) is not None:
+        # The broker would refuse the order anyway; this saves paying for the research.
+        console.print(f"Trading is stopped ({reason}). Run `aifund resume` to allow it again.", markup=False)
+        raise typer.Exit(1)
     runner = _build_runner(submit_orders=submit_orders)
     result = runner.run(symbol, trade_date)
     _render_result(result)
