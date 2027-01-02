@@ -19,7 +19,8 @@ from .landing import DEFAULT_DATA_DIR, landed_files
 NEW_YORK = ZoneInfo("America/New_York")
 Mode = Literal["strict", "assumed"]
 
-_KNOWN = """
+# Every version of every bar, with the moment it became known. Shared with bulk.py.
+_TIMED = """
 WITH versions AS (
     SELECT *, row_number() OVER (PARTITION BY date ORDER BY retrieved_at, run_id) = 1 AS is_first
     FROM read_parquet($files, hive_partitioning = false)
@@ -28,12 +29,15 @@ WITH versions AS (
         CASE WHEN $mode = 'assumed' AND is_first
              THEN least(retrieved_at, (date + TIME '20:30') AT TIME ZONE 'America/New_York')
              ELSE retrieved_at
-        END AS known_at
-    FROM versions
-), known AS (
-    SELECT *,
+        END AS known_at,
         list_contains($spinoffs::DATE[], date) AND (splitFactor <> 1 OR divCash <> 0) AS is_spinoff
-    FROM timed
+    FROM versions
+)
+"""
+
+_KNOWN = _TIMED + """
+, known AS (
+    SELECT * FROM timed
     WHERE known_at <= $as_of AND date <= $as_of_date
     QUALIFY row_number() OVER (PARTITION BY date ORDER BY retrieved_at DESC, run_id DESC) = 1
 )
@@ -97,10 +101,9 @@ def parse_as_of(as_of: str | date | datetime) -> datetime:
     return as_of
 
 
-def _query(sql: str, ticker: str, as_of, mode: Mode, data_dir: Path | None) -> pa.Table:
+def _run(sql: str, ticker: str, mode: Mode, data_dir: Path | None, **params) -> pa.Table:
     if mode not in ("strict", "assumed"):
         raise ValueError(f"mode must be 'strict' or 'assumed', not {mode!r}")
-    moment = parse_as_of(as_of)
     files = landed_files(data_dir or DEFAULT_DATA_DIR, ticker)
     if not files:
         raise LookupError(f"nothing has been fetched for {ticker}")
@@ -111,10 +114,25 @@ def _query(sql: str, ticker: str, as_of, mode: Mode, data_dir: Path | None) -> p
                 "files": [str(f) for f in files],
                 "mode": mode,
                 "spinoffs": list(SPINOFFS.get(ticker, {})),
-                "as_of": moment.astimezone(UTC),
-                "as_of_date": moment.astimezone(NEW_YORK).date(),
+                **params,
             },
         ).to_arrow_table()
+
+
+def _query(sql: str, ticker: str, as_of, mode: Mode, data_dir: Path | None) -> pa.Table:
+    moment = parse_as_of(as_of)
+    return _run(
+        sql, ticker, mode, data_dir,
+        as_of=moment.astimezone(UTC), as_of_date=moment.astimezone(NEW_YORK).date(),
+    )
+
+
+def read_versions(ticker: str, mode: Mode = "strict", data_dir: Path | None = None) -> pa.Table:
+    """Every landed version of every bar, whenever it became known. For bulk.py only:
+    unlike everything else here, this can show the future."""
+    return _run(
+        _TIMED + "SELECT * FROM timed ORDER BY date, retrieved_at, run_id", ticker, mode, data_dir
+    )
 
 
 def get_data(
