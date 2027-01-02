@@ -67,8 +67,13 @@ class AlpacaBroker:
             "side": order.side,
             "type": order.order_type,
             "time_in_force": order.time_in_force,
-            "notional": round(order.notional_usd, 2),
         }
+        if order.qty is not None:
+            body["qty"] = str(order.qty)
+        else:
+            body["notional"] = round(order.notional_usd, 2)
+        if order.client_order_id:
+            body["client_order_id"] = order.client_order_id
         return self._request("POST", "/v2/orders", json=body)
 
     def _request(self, method: str, path: str, **kwargs) -> Any:

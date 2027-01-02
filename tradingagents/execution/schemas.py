@@ -61,8 +61,17 @@ class ExecutionPolicyDecision:
 
 @dataclass
 class OrderRequest:
+    """Sized in dollars or in shares, never both. Only shares can guarantee a full exit."""
+
     symbol: str
     side: OrderSide
-    notional_usd: float
+    notional_usd: Optional[float] = None
     time_in_force: TimeInForce = "day"
     order_type: Literal["market"] = "market"
+    qty: Optional[float] = None
+    # Sending the same id twice must not order twice.
+    client_order_id: Optional[str] = None
+
+    def __post_init__(self):
+        if (self.notional_usd is None) == (self.qty is None):
+            raise ValueError("An order needs either notional_usd or qty.")
