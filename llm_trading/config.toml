@@ -1,2 +1,6 @@
-tickers = ["AAPL", "NVDA", "KO", "GE", "SPY"]
+tickers = [
+    "AAPL", "NVDA", "KO", "GE", "SPY",
+    # The nine original sector ETFs: the test universe for strategies.
+    "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY",
+]
 backfill_start = 2015-01-01
